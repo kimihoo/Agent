@@ -22,6 +22,13 @@ STOPWORDS = {
     "的", "了", "和", "与", "及", "或", "在", "是", "为", "对", "中", "上", "下",
     "我们", "公司", "可以", "需要", "进行", "以及", "等", "按", "按照", "关于",
 }
+# 检索相关性校验时忽略的泛化词，避免“公司/员工/制度”这类词误命中任何文档
+GENERIC_TERMS = {
+    "公司", "员工", "制度", "规定", "管理", "办法", "流程", "工作", "部门",
+    "相关", "内容", "问题", "情况", "时候", "如何", "怎么", "什么", "哪些", "多少",
+    "申请", "办理", "提交", "查询", "查看", "操作", "使用", "填写", "上传", "审批",
+    "步骤", "方法", "方式", "举办", "参加", "地点",
+}
 
 
 def tokenize(text: str) -> list[str]:
@@ -39,6 +46,18 @@ def tokenize(text: str) -> list[str]:
         if _TOKEN_RE.search(compact[i]) and _TOKEN_RE.search(compact[i + 1])
     ]
     return words + bigrams
+
+
+def keywords(text: str) -> list[str]:
+    """提取用于相关性校验的实义词（排除停用词与泛化词）。"""
+    return [
+        word
+        for word in jieba.lcut(text.lower())
+        if len(word) >= 2
+        and word not in STOPWORDS
+        and word not in GENERIC_TERMS
+        and _TOKEN_RE.search(word)
+    ]
 
 
 def _hash_embedding(text: str, dim: int) -> np.ndarray:

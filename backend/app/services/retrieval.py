@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from ..config import EMBEDDING_ENABLED, RETRIEVAL_TOP_K
 from ..models import Chunk, Document, KnowledgeBase
-from .embedding import embed_query, from_bytes, tokenize
+from .embedding import embed_query, from_bytes, keywords, tokenize
 
 
 @dataclass
@@ -153,6 +153,15 @@ def retrieve(db: Session, query: str, kb_ids: list[int], top_k: int = RETRIEVAL_
     if best <= 0:
         return []
     by_id = {chunk.id: chunk for chunk in chunks}
+
+    # 相关性门槛：查询中的实义词必须出现在候选切片里，否则视为无依据
+    terms = keywords(query)
+    if terms:
+        haystack = " ".join(
+            f"{by_id[cid].section} {by_id[cid].content}" for cid in fused if cid in by_id
+        )
+        if not any(term in haystack for term in terms):
+            return []
 
     hits: list[Hit] = []
     per_doc: dict[int, int] = {}

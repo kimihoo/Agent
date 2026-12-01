@@ -69,18 +69,63 @@ def test_restricted_kb_not_used_by_employee(client, tokens):
 
 def test_followup_reuses_conversation_and_keeps_history(client, tokens):
     headers = auth(tokens["hr"])
-    first = client.post(
-        "/api/chat/ask", headers=headers, json={"question": "年假有多少天？"}
-    ).json()
-    second = client.post(
+    questions = ["年假有多少天？", "那病假呢？", "那需要提前几天申请？"]
+    conversation_id = None
+    for question in questions:
+        payload = {"question": question}
+        if conversation_id:
+            payload["conversation_id"] = conversation_id
+        body = client.post("/api/chat/ask", headers=headers, json=payload).json()
+        conversation_id = conversation_id or body["conversation_id"]
+        assert body["conversation_id"] == conversation_id
+        assert body["citations"]
+    detail = client.get(f"/api/conversations/{conversation_id}", headers=headers).json()
+    assert [m["role"] for m in detail["messages"]] == [
+        "user", "assistant", "user", "assistant", "user", "assistant"
+    ]
+
+
+def test_no_evidence_question_refuses_to_answer(client, tokens):
+    for question in ("公司食堂几点开门？", "员工班车路线是怎样的？", "员工持股计划怎么申请？"):
+        body = client.post(
+            "/api/chat/ask",
+            headers=auth(tokens["hr"]),
+            json={"question": question},
+        ).json()
+        assert body["citations"] == [], question
+        assert "未找到" in body["answer"], question
+
+
+def test_llm_not_called_without_evidence(client, tokens, monkeypatch):
+    from app.services import llm
+
+    calls = {"count": 0}
+
+    def must_not_call(messages, temperature=0.2):
+        calls["count"] += 1
+        return iter(())
+
+    monkeypatch.setattr(llm, "_openai_stream", must_not_call)
+    monkeypatch.setattr(llm, "LLM_ENABLED", True)
+    body = client.post(
         "/api/chat/ask",
-        headers=headers,
-        json={"question": "那病假呢？", "conversation_id": first["conversation_id"]},
+        headers=auth(tokens["hr"]),
+        json={"question": "2026年公司年会在哪里举办？"},
     ).json()
-    assert second["conversation_id"] == first["conversation_id"]
-    assert second["citations"]
-    detail = client.get(f"/api/conversations/{first['conversation_id']}", headers=headers).json()
-    assert [m["role"] for m in detail["messages"]] == ["user", "assistant", "user", "assistant"]
+    assert calls["count"] == 0
+    assert body["citations"] == []
+    assert "未找到" in body["answer"]
+
+
+def test_false_premise_is_not_confirmed(client, tokens):
+    body = client.post(
+        "/api/chat/ask",
+        headers=auth(tokens["hr"]),
+        json={"question": "公司规定年假有20天，对吗？"},
+    ).json()
+    assert body["citations"]
+    assert "5 天" in body["answer"]
+    assert "20 天" not in body["answer"]
 
 
 def test_augment_query_only_for_followups():
