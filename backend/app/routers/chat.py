@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import re
 import time
+from dataclasses import dataclass
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -10,6 +12,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..config import MEMORY_CHAR_LIMIT, MEMORY_TURNS
 from ..db import get_db, session_scope
 from ..models import Conversation, Message, User
 from ..schemas import ChatRequest
@@ -44,16 +47,67 @@ def citation_list(hits: list[Hit]) -> list[dict]:
     return citations
 
 
-def _prepare(db: Session, user: User, payload: ChatRequest) -> tuple[list[Hit], list[dict], Conversation, int]:
+@dataclass
+class Prepared:
+    hits: list[Hit]
+    citations: list[dict]
+    conversation: Conversation
+    conversation_id: int
+    history: list[dict]
+    search_query: str
+
+
+# 典型追问特征：代词、承接词或“呢”结尾，需要借助上一轮问题补全语义
+ANAPHORA_PREFIX = ("那", "这", "它", "上述", "该", "还", "再", "另外")
+ANAPHORA_WORDS = ("这个", "那个", "上述", "该制度", "它们")
+_CITATION_MARK = re.compile(r"\[\d+\]")
+
+
+def _load_history(db: Session, conversation_id: int) -> list[dict]:
+    """取最近若干轮消息，按字符预算裁剪，并去掉历史引用编号避免与新引用混淆。"""
+    rows = db.execute(
+        select(Message)
+        .where(Message.conversation_id == conversation_id)
+        .order_by(Message.id.desc())
+        .limit(MEMORY_TURNS * 2)
+    ).scalars().all()
+    history: list[dict] = []
+    used = 0
+    for message in rows:
+        content = _CITATION_MARK.sub("", message.content).strip()
+        if not content:
+            continue
+        content = content[:400]
+        if used + len(content) > MEMORY_CHAR_LIMIT:
+            break
+        history.append({"role": message.role, "content": content})
+        used += len(content)
+    return list(reversed(history))
+
+
+def _augment_query(question: str, history: list[dict]) -> str:
+    """追问时把上一轮问题并入检索词，解决“那病假呢”这类省略表达。"""
+    if not history:
+        return question
+    last_user = next((item["content"] for item in reversed(history) if item["role"] == "user"), "")
+    if not last_user:
+        return question
+    text = question.strip()
+    followup = (
+        text.startswith(ANAPHORA_PREFIX)
+        or any(word in text for word in ANAPHORA_WORDS)
+        or text.endswith(("呢", "呢？"))
+    )
+    return f"{last_user} {text}" if followup else question
+
+
+def _prepare(db: Session, user: User, payload: ChatRequest) -> Prepared:
     allowed = allowed_kb_ids(db, user)
     if not allowed:
         raise HTTPException(403, "当前账号没有任何知识库权限")
     kb_ids = [kb_id for kb_id in payload.kb_ids if kb_id in allowed] if payload.kb_ids else allowed
     if not kb_ids:
         raise HTTPException(403, "所选知识库不在你的权限范围内")
-
-    hits = retrieve(db, payload.question, kb_ids)
-    citations = citation_list(hits)
 
     conversation = None
     if payload.conversation_id:
@@ -65,17 +119,30 @@ def _prepare(db: Session, user: User, payload: ChatRequest) -> tuple[list[Hit], 
         db.add(conversation)
         db.flush()
 
+    history = _load_history(db, conversation.id)
+    search_query = _augment_query(payload.question, history)
+    hits = retrieve(db, search_query, kb_ids)
+    citations = citation_list(hits)
+
     db.add(Message(conversation_id=conversation.id, role="user", content=payload.question))
     conversation.updated_at = datetime.now()
     db.commit()
-    return hits, citations, conversation, conversation.id
+    return Prepared(
+        hits=hits,
+        citations=citations,
+        conversation=conversation,
+        conversation_id=conversation.id,
+        history=history,
+        search_query=search_query,
+    )
 
 
 @router.post("/chat/stream")
 def chat_stream(payload: ChatRequest, db: Session = Depends(get_db),
                 user: User = Depends(get_current_user)):
     start = time.perf_counter()
-    hits, citations, _conversation, conversation_id = _prepare(db, user, payload)
+    prepared = _prepare(db, user, payload)
+    hits, citations, conversation_id = prepared.hits, prepared.citations, prepared.conversation_id
     provider = provider_name()
     question = payload.question
 
@@ -85,7 +152,7 @@ def chat_stream(payload: ChatRequest, db: Session = Depends(get_db),
         yield _sse("citations", {"citations": citations})
         full = ""
         try:
-            for token in answer_stream(question, hits):
+            for token in answer_stream(question, hits, prepared.history, prepared.search_query):
                 full += token
                 yield _sse("token", {"text": token})
         except Exception as exc:  # noqa: BLE001
@@ -119,8 +186,10 @@ def chat_stream(payload: ChatRequest, db: Session = Depends(get_db),
 def chat_ask(payload: ChatRequest, db: Session = Depends(get_db),
              user: User = Depends(get_current_user)):
     start = time.perf_counter()
-    hits, citations, _conversation, conversation_id = _prepare(db, user, payload)
-    answer = "".join(answer_stream(payload.question, hits))
+    prepared = _prepare(db, user, payload)
+    conversation_id = prepared.conversation_id
+    citations = prepared.citations
+    answer = "".join(answer_stream(payload.question, prepared.hits, prepared.history, prepared.search_query))
     latency = int((time.perf_counter() - start) * 1000)
     message = Message(
         conversation_id=conversation_id,

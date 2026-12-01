@@ -9,7 +9,7 @@ import pytest
 
 _TMP_DIR = tempfile.mkdtemp(prefix="kb-test-")
 os.environ["DATA_DIR"] = _TMP_DIR
-os.environ["SECRET_KEY"] = "test-only-secret"
+os.environ["SECRET_KEY"] = "test-only-secret-key-with-at-least-32-bytes"
 # 强制使用本地兜底模型，保证离线可测试
 for _key in ("LLM_BASE_URL", "LLM_API_KEY", "EMBEDDING_BASE_URL", "EMBEDDING_API_KEY"):
     os.environ.pop(_key, None)

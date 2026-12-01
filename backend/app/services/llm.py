@@ -17,7 +17,8 @@ SYSTEM_PROMPT = """你是企业「AI 知识库助手」，服务于公司内部�
 2. 用简体中文，条理清晰，优先给结论再给依据。
 3. 每个关键结论后用 [编号] 标注来源，例如：年假需提前 3 个工作日申请 [1]。
 4. 如果资料不足以回答，明确说明“现有资料未涵盖”，并指出可以咨询的部门。
-5. 涉及合同、财务、法务等高风险内容时，提醒以正式文件和人工审核为准。"""
+5. 涉及合同、财务、法务等高风险内容时，提醒以正式文件和人工审核为准。
+6. 对话历史只用于理解代词和省略，事实依据必须来自本轮【参考资料】；历史中的 [编号] 属于上一轮，不要沿用。"""
 
 
 def provider_name() -> str:
@@ -145,15 +146,20 @@ def _local_answer(question: str, hits: list[Hit]) -> str:
     return "\n".join(lines)
 
 
-def answer_stream(question: str, hits: list[Hit]) -> Iterator[str]:
-    if not LLM_ENABLED:
-        yield _local_answer(question, hits)
-        return
-    if not hits:
-        yield _local_answer(question, hits)
+def _local_query(question: str, search_query: str | None) -> str:
+    """本地抽取式回答优先用当前问题；纯代词追问才退回改写后的检索词。"""
+    cleaned = re.sub(r"[那这它呢吗？?，,。.\s]", "", question)
+    return question if len(cleaned) >= 2 else (search_query or question)
+
+
+def answer_stream(question: str, hits: list[Hit], history: list[dict] | None = None,
+                  search_query: str | None = None) -> Iterator[str]:
+    if not LLM_ENABLED or not hits:
+        yield _local_answer(_local_query(question, search_query), hits)
         return
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
+        *(history or []),
         {
             "role": "user",
             "content": f"【参考资料】\n{_context(hits)}\n\n【员工问题】\n{question}",

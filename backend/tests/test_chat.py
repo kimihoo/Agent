@@ -65,3 +65,69 @@ def test_restricted_kb_not_used_by_employee(client, tokens):
     ).json()
     titles = {c["kb_name"] for c in body["citations"]}
     assert "合同与法务规范库" not in titles
+
+
+def test_followup_reuses_conversation_and_keeps_history(client, tokens):
+    headers = auth(tokens["hr"])
+    first = client.post(
+        "/api/chat/ask", headers=headers, json={"question": "年假有多少天？"}
+    ).json()
+    second = client.post(
+        "/api/chat/ask",
+        headers=headers,
+        json={"question": "那病假呢？", "conversation_id": first["conversation_id"]},
+    ).json()
+    assert second["conversation_id"] == first["conversation_id"]
+    assert second["citations"]
+    detail = client.get(f"/api/conversations/{first['conversation_id']}", headers=headers).json()
+    assert [m["role"] for m in detail["messages"]] == ["user", "assistant", "user", "assistant"]
+
+
+def test_augment_query_only_for_followups():
+    from app.routers.chat import _augment_query
+
+    history = [
+        {"role": "user", "content": "年假有多少天？"},
+        {"role": "assistant", "content": "5 天"},
+    ]
+    assert _augment_query("那病假呢？", history) == "年假有多少天？ 那病假呢？"
+    assert _augment_query("报销需要哪些材料？", history) == "报销需要哪些材料？"
+    assert _augment_query("年假有多少天？", []) == "年假有多少天？"
+
+
+def test_llm_receives_conversation_history(client, tokens, monkeypatch):
+    from app.services import llm
+
+    captured: dict = {}
+
+    def fake_stream(messages, temperature=0.2):
+        captured["messages"] = messages
+        yield "已结合上下文回答"
+
+    monkeypatch.setattr(llm, "_openai_stream", fake_stream)
+    monkeypatch.setattr(llm, "LLM_ENABLED", True)
+    headers = auth(tokens["hr"])
+    first = client.post(
+        "/api/chat/ask", headers=headers, json={"question": "年假有多少天？"}
+    ).json()
+    client.post(
+        "/api/chat/ask",
+        headers=headers,
+        json={"question": "那病假呢？", "conversation_id": first["conversation_id"]},
+    )
+    roles = [item["role"] for item in captured["messages"]]
+    assert roles == ["system", "user", "assistant", "user"]
+    assert "年假有多少天" in captured["messages"][1]["content"]
+    assert "那病假呢" in captured["messages"][-1]["content"]
+
+
+def test_cannot_continue_others_conversation(client, tokens):
+    hr_conversation = client.post(
+        "/api/chat/ask", headers=auth(tokens["hr"]), json={"question": "年假有多少天？"}
+    ).json()["conversation_id"]
+    resp = client.post(
+        "/api/chat/ask",
+        headers=auth(tokens["emp"]),
+        json={"question": "那病假呢？", "conversation_id": hr_conversation},
+    )
+    assert resp.status_code == 404

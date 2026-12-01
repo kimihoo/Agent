@@ -38,6 +38,10 @@ EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
 EMBEDDING_DIM = int(os.environ.get("EMBEDDING_DIM", "512"))
 
 LLM_ENABLED = bool(LLM_BASE_URL)
+
+# 多轮记忆：最多带入的历史轮数与历史字符预算，避免 token 随轮次膨胀
+MEMORY_TURNS = int(os.environ.get("MEMORY_TURNS", "3"))
+MEMORY_CHAR_LIMIT = int(os.environ.get("MEMORY_CHAR_LIMIT", "1200"))
 EMBEDDING_ENABLED = bool(EMBEDDING_BASE_URL and EMBEDDING_API_KEY)
 
 CHUNK_SIZE = int(os.environ.get("CHUNK_SIZE", "480"))
