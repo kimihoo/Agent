@@ -210,18 +210,56 @@ CONTRACT_JSON_SCHEMA = """请从合同文本中抽取结构化信息，仅输出
 }"""
 
 
+FIELD_SHOTS: list[tuple[str, str]] = [
+    # 预付款期限不是账期；大写金额需归一为数字；百分之三十 → 30
+    (
+        "合同总金额为人民币肆拾捌万元整（¥480,000.00）。合同签订后 7 个工作日内，"
+        "甲方支付合同总价的百分之三十作为预付款。",
+        '{"contract_no":"","counterparty":"","amount":480000,"payment_days":null,'
+        '"penalty_ratio":null,"prepay_ratio":30,"clauses":[]}',
+    ),
+    # “三个月”归一为 90 天
+    (
+        "剩余款项在验收合格后三个月内付清。",
+        '{"contract_no":"","counterparty":"","amount":null,"payment_days":90,'
+        '"penalty_ratio":null,"prepay_ratio":null,"clauses":[]}',
+    ),
+    # 千分之五换算为百分比 0.5
+    (
+        "逾期付款的，每逾期一日按未付金额的千分之五支付违约金。",
+        '{"contract_no":"","counterparty":"","amount":null,"payment_days":null,'
+        '"penalty_ratio":0.5,"prepay_ratio":null,"clauses":[]}',
+    ),
+    # 负例：没有的信息必须输出 null，不得编造
+    (
+        "本合同自双方签字盖章之日起生效。",
+        '{"contract_no":"","counterparty":"","amount":null,"payment_days":null,'
+        '"penalty_ratio":null,"prepay_ratio":null,"clauses":[]}',
+    ),
+]
+
+FIELD_SHOT_KEYS = ("contract_no", "counterparty", "amount", "payment_days", "penalty_ratio", "prepay_ratio")
+
+
+def _field_shots_with_schema() -> list[tuple[str, str]]:
+    """示例的 user 轮带上 schema 说明，让格式要求与示例答案保持同一上下文。"""
+    schema = f"{CONTRACT_JSON_SCHEMA}\n\n合同文本：\n"
+    return [(schema + question, answer) for question, answer in FIELD_SHOTS]
+
+
 def llm_extract(text: str) -> dict | None:
     """可选：调用大模型做语义抽取；失败时返回 None 由规则结果兜底。"""
     if not LLM_ENABLED:
         return None
-    from .llm import chat_completion
+    from .llm import chat_completion, shot_messages
 
     try:
         raw = chat_completion(
-            [
-                {"role": "system", "content": "你是企业合同条款抽取引擎，严格按 JSON 输出。"},
-                {"role": "user", "content": f"{CONTRACT_JSON_SCHEMA}\n\n合同文本：\n{text[:12000]}"},
-            ]
+            shot_messages(
+                "你是企业合同条款抽取引擎，严格按 JSON 输出，不要解释。",
+                _field_shots_with_schema(),
+                f"{CONTRACT_JSON_SCHEMA}\n\n合同文本：\n{text[:12000]}",
+            )
         )
         match = re.search(r"\{.*\}", raw, re.S)
         return json.loads(match.group(0)) if match else None
@@ -337,9 +375,11 @@ def summarize(contract: Contract, risks: list[ContractRisk], clauses: list[Contr
 def apply_llm_fields(fields: dict, payload: dict | None) -> dict:
     if not payload:
         return fields
+    # 正则结果是确定性的，优先保留；仅当正则未抽到时才采用大模型结果补缺
     merged = dict(fields)
-    for key in ("contract_no", "counterparty", "amount", "payment_days", "penalty_ratio", "prepay_ratio"):
-        value = payload.get(key)
-        if value not in (None, "", 0):
-            merged[key] = value
+    for key in FIELD_SHOT_KEYS:
+        if merged.get(key) in (None, "", 0):
+            value = payload.get(key)
+            if value not in (None, "", 0):
+                merged[key] = value
     return merged

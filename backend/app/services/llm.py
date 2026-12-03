@@ -90,6 +90,16 @@ def chat_completion(messages: list[dict], temperature: float = 0.0) -> str:
         return response.json()["choices"][0]["message"]["content"]
 
 
+def shot_messages(system: str, shots: list[tuple[str, str]], user: str) -> list[dict]:
+    """把 few-shot 示例拼成 user/assistant 交替消息；固定前缀在前、真实输入在最后，便于命中前缀缓存。"""
+    messages: list[dict] = [{"role": "system", "content": system}]
+    for question, answer in shots:
+        messages.append({"role": "user", "content": question})
+        messages.append({"role": "assistant", "content": answer})
+    messages.append({"role": "user", "content": user})
+    return messages
+
+
 def _best_excerpt(text: str, query: str, width: int = 240) -> str:
     """在切片内定位与问题最相关的句子，并向前后扩展到一段可读原文。"""
     query_words = {word for word in tokenize(_expand_query(query)) if len(word) >= 2}
