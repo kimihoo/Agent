@@ -51,9 +51,12 @@ def analyze_contract(db: Session, contract: Contract, text: str) -> None:
     payload = llm_extract(text)
     if payload:
         fields = apply_llm_fields(fields, payload)
+        existing = {row.clause_type for row in db.execute(
+            select(ContractClause).where(ContractClause.contract_id == contract.id)
+        ).scalars()}
         for clause in payload.get("clauses") or []:
             clause_type = clause.get("clause_type")
-            if clause_type in CLAUSE_TYPES and clause_type not in {row.clause_type for row in clause_rows}:
+            if clause_type in CLAUSE_TYPES and clause_type not in existing:
                 content = (clause.get("content") or "").strip()
                 if content:
                     db.add(ContractClause(

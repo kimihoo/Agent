@@ -87,16 +87,35 @@ def _classify(segment: Segment, is_preamble: bool) -> list[tuple[str, int]]:
     return result
 
 
+def _needs_llm_fallback(result: list[tuple[str, int]]) -> bool:
+    """关键词分类不可靠的两种情况：完全未命中，或仅靠正文关键词、标题没有印证。"""
+    return not result or result[0][1] < 4
+
+
+def _classify_with_fallback(
+    keyword_result: list[tuple[str, int]], segment: Segment, is_preamble: bool
+) -> tuple[list[tuple[str, int]], bool]:
+    """关键词分类优先；未命中或低置信时交给大模型。返回 (分类结果, 是否由大模型判定)。"""
+    if is_preamble or not _needs_llm_fallback(keyword_result):
+        return keyword_result, False
+    clause_type = llm_classify_clause(segment.heading, segment.content)
+    # 大模型未启用、调用失败或给出了无效类型 → 退回关键词结果
+    return ([(clause_type, 1)], True) if clause_type else (keyword_result, False)
+
+
 def extract_clauses(text: str) -> list[dict]:
     """按条款标题切分并按关键词归类，同一类型合并为结构化条款。"""
     buckets: dict[str, dict] = {}
     segments = _segments(text)
     for index, segment in enumerate(segments):
         is_preamble = index == 0 and segment.heading in ("首部", "正文")
-        for clause_type, hits in _classify(segment, is_preamble):
+        keyword_result = _classify(segment, is_preamble)
+        results, from_llm = _classify_with_fallback(keyword_result, segment, is_preamble)
+        for clause_type, hits in results:
             bucket = buckets.setdefault(
                 clause_type,
-                {"content": "", "headings": [], "start": segment.start, "end": segment.end, "hits": 0},
+                {"content": "", "headings": [], "start": segment.start, "end": segment.end,
+                 "hits": 0, "llm": False},
             )
             if bucket["content"]:
                 bucket["content"] += "\n"
@@ -105,6 +124,8 @@ def extract_clauses(text: str) -> list[dict]:
             bucket["start"] = min(bucket["start"], segment.start)
             bucket["end"] = max(bucket["end"], segment.end)
             bucket["hits"] += hits
+            # 由大模型给出的判定，标记来源以便复核时区分
+            bucket["llm"] = bucket["llm"] or from_llm
 
     # 兜底：正文中同时出现甲乙双方但未识别出主体条款
     if "party" not in buckets and "甲方" in text and "乙方" in text:
@@ -131,11 +152,57 @@ def extract_clauses(text: str) -> list[dict]:
                 "start_char": bucket["start"],
                 "end_char": bucket["end"],
                 "page": 1,
-                "confidence": min(0.95, 0.55 + 0.08 * bucket["hits"]),
-                "extractor": "rule",
+                "confidence": 0.7 if bucket["llm"] else min(0.95, 0.55 + 0.08 * bucket["hits"]),
+                "extractor": "llm-classify" if bucket["llm"] else "rule",
             }
         )
     return clauses
+
+
+# 条款分类 few-shot：三条刻意选取的易混负例
+#   - 出现“验收”但核心是付款 → payment
+#   - 出现“付款”但核心是违约 → liability
+#   - 出现“续约/终止语义”但属于期限 → term
+CLASSIFY_SYSTEM = (
+    "你是企业合同条款分类引擎。给定一个合同条款，判断它属于哪一类，只输出 JSON："
+    '{"clause_type": "<类型>"}。类型只能是：'
+    + "|".join(f"{key}({meta['name']})" for key, meta in CLAUSE_TYPES.items())
+    + "。只输出最核心的一类。"
+)
+CLASSIFY_SHOTS: list[tuple[str, str]] = [
+    (
+        "第 4 条 验收与付款\n乙方完成系统部署后，甲方应在验收合格后 90 日内支付合同价款的 70%。",
+        '{"clause_type": "payment"}',
+    ),
+    (
+        "第 9 条 违约责任\n任何一方逾期付款的，每逾期一日按未付金额的 0.5% 支付违约金；造成对方损失的，还应赔偿全部损失。",
+        '{"clause_type": "liability"}',
+    ),
+    (
+        "第 10 条 合同期限与续约\n本合同有效期自 2026 年 1 月 1 日起至 2027 年 12 月 31 日止。期满前 30 日双方均未提出异议的，自动续约一年。",
+        '{"clause_type": "term"}',
+    ),
+]
+# 单段送分类的最大长度，避免超长正文占满上下文
+CLASSIFY_MAX_CHARS = 600
+
+
+def llm_classify_clause(heading: str, content: str) -> str | None:
+    """关键词未命中的条款段落，交给大模型分类；失败或未启用时返回 None。"""
+    if not LLM_ENABLED:
+        return None
+    from .llm import chat_completion, shot_messages
+
+    clause_text = f"{heading}\n{content}".strip()[:CLASSIFY_MAX_CHARS]
+    if len(clause_text.strip()) < 8:
+        return None
+    try:
+        raw = chat_completion(shot_messages(CLASSIFY_SYSTEM, CLASSIFY_SHOTS, clause_text))
+        match = re.search(r"\{.*\}", raw, re.S)
+        clause_type = json.loads(match.group(0)).get("clause_type") if match else None
+    except Exception:  # noqa: BLE001
+        return None
+    return clause_type if clause_type in CLAUSE_TYPES else None
 
 
 _NUM = r"([0-9][0-9,]*(?:\.[0-9]{1,2})?)"
