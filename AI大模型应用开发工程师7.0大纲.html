@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>AI 大模型应用开发工程师 7.0</title>
 <style>
 :root{
@@ -330,6 +331,59 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
   a{color:inherit;text-decoration:none}
 }
 
+
+/* ---------- course table (replaces cards) ---------- */
+tr.cat-theory{--cat:#3b82f6;--cat-bg:#eff6ff}
+tr.cat-basic{--cat:#0d9488;--cat-bg:#ecfdf5}
+tr.cat-practice{--cat:#6366f1;--cat-bg:#eef2ff}
+tr.cat-project{--cat:#f59e0b;--cat-bg:#fffbeb}
+tr.cat-coach{--cat:#10b981;--cat-bg:#ecfdf5}
+
+.course-table-wrap{margin:22px 0 6px;border-radius:16px}
+.course-table{min-width:860px;table-layout:fixed}
+.course-table thead th{
+  background:#f6f7fb;color:#475569;font-size:12.5px;font-weight:600;
+  letter-spacing:.04em;padding:12px 16px;border-bottom:1px solid var(--border);
+}
+.course-table .col-num{width:68px}
+.course-table .col-name{width:236px}
+.course-table .col-type{width:132px}
+.course-table tbody td{
+  padding:16px;vertical-align:top;border-top:1px solid #eef0f5;
+  border-left:1px solid #f1f3f8;
+}
+.course-table tbody td:first-child{border-left:none}
+.course-table tbody tr:nth-child(even){background:#fcfdff}
+.course-table tbody tr:hover{background:#f8faff}
+.course-row{scroll-margin-top:24px}
+.course-table td.c-num{
+  font-size:12.5px;font-weight:700;color:var(--cat);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.course-table td.c-name{background:linear-gradient(180deg,var(--cat-bg),transparent 85%)}
+.course-table .c-title{font-size:14.5px;font-weight:650;color:#0f172a;line-height:1.55}
+.course-table .c-name .subtitle{margin:7px 0 0;font-size:12.5px;line-height:1.6}
+.course-table td.c-type .badge{margin-left:0;display:inline-block;font-size:11.5px}
+.course-table td.c-body{font-size:14px;color:#3b4759}
+.course-table td.c-body p{margin:.45em 0;line-height:1.72}
+.course-table td.c-body ul{margin:.3em 0 .7em;padding-left:1.15em}
+.course-table td.c-body li{margin:.22em 0;line-height:1.72}
+.course-table td.c-body li::marker{color:var(--cat)}
+.course-table .subhead{margin:14px 0 6px;font-size:13.5px}
+.course-table .section-head{margin:18px 0 8px;font-size:13.5px}
+.course-table tr:last-child td{border-bottom:none}
+
+@media (max-width:640px){
+  .course-table{min-width:720px}
+  .course-table .col-name{width:200px}
+  .course-table .col-type{width:110px}
+}
+@media print{
+  .course-table-wrap{overflow:visible;border:none}
+  .course-table{min-width:0;table-layout:auto}
+  .course-table thead th{background:#f1f5f9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .course-row{break-inside:avoid}
+}
 </style>
 </head>
 <body id="top">
@@ -338,7 +392,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-title">AI 大模型应用开发工程师</div><div class="brand-sub">7.0 · 课程大纲</div></div><nav class="nav"><a class="nav-link nav-home" href="#top">课程总览</a><div class="nav-group"><a class="nav-link nav-module" href="#m-1"><span>01</span>AI大模型基础</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-01-1"> 从提示工程到RAG：构建大模型的知识与交互基础</a><a class="nav-link nav-course" href="#c-01-2"> Agent：从可控性到自主反思</a><a class="nav-link nav-course" href="#c-01-3"> 多模态前沿：从Agent构建到视频AIGC</a><a class="nav-link nav-course" href="#c-01-4"> AI大模型基本原理及API使用</a><a class="nav-link nav-course" href="#c-01-5"> AI编程-从入门到精通</a></div></div><div class="nav-group"><a class="nav-link nav-module" href="#m-2"><span>02</span>Agent</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-02-1"> LLM的推理能力和判断能力：CoT、Function Call 、Structured Output</a><a class="nav-link nav-course" href="#c-02-2"> 让Agent动手干活的若干方式：API、MCP、CLI、Skill</a><a class="nav-link nav-course" href="#c-02-3"> Agent的能力优化与效果评估</a><a class="nav-link nav-course" href="#c-02-4"> OpenManus开发实战</a><a class="nav-link nav-course" href="#c-02-5"> Harness Engineering</a><a class="nav-link nav-course" href="#c-02-6"> 从0到1复刻一个Codex</a><a class="nav-link nav-course" href="#c-02-7"> Agent相关简历+面试问题辅导</a></div></div><div class="nav-group"><a class="nav-link nav-module" href="#m-3"><span>03</span>模型部署及高并发</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-03-1"> 企业级AI部署：从硬件选型到框架选择</a><a class="nav-link nav-course" href="#c-03-2"> AI服务核心：高并发原理与性能监控调优</a><a class="nav-link nav-course" href="#c-03-3"> SGLang 深度优化：Radix 缓存与复杂任务的极致吞吐</a><a class="nav-link nav-course" href="#c-03-4"> 企业级LLM推理服务实战</a></div></div><div class="nav-group"><a class="nav-link nav-module" href="#m-4"><span>04</span>开发框架</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-04-1"> LangChain：多任务应用开发</a><a class="nav-link nav-course" href="#c-04-2"> LangGraph：复杂应用流程编排</a><a class="nav-link nav-course" href="#c-04-3"> AI框架设计与选型</a><a class="nav-link nav-course" href="#c-04-4"> 神经网络基础与Tensorflow实战</a><a class="nav-link nav-course" href="#c-04-5"> Pytorch与视觉检测</a><a class="nav-link nav-course" href="#c-04-6"> 开发框架相关简历+面试问题辅导</a></div></div><div class="nav-group"><a class="nav-link nav-module" href="#m-5"><span>05</span>模型训练与微调</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-05-1"> LLM微调原理</a><a class="nav-link nav-course" href="#c-05-2"> 高质量微调数据工程与评估</a><a class="nav-link nav-course" href="#c-05-3"> LLM模型蒸馏与微调实操</a><a class="nav-link nav-course" href="#c-05-4"> 视觉与多模态模型</a><a class="nav-link nav-course" href="#c-05-5"> 微调小型LLM进行Prompt安全过滤</a><a class="nav-link nav-course" href="#c-05-6"> 模型训练与微调相关简历+面试问题辅导</a></div></div><div class="nav-group"><a class="nav-link nav-module" href="#m-6"><span>06</span>RAG</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-06-1"> Embeddings和向量数据库</a><a class="nav-link nav-course" href="#c-06-2"> RAG技术与应用</a><a class="nav-link nav-course" href="#c-06-3"> RAG多模态数据处理</a><a class="nav-link nav-course" href="#c-06-4"> RAG调优</a><a class="nav-link nav-course" href="#c-06-5"> 从0到1复刻一个NotebookLM</a><a class="nav-link nav-course" href="#c-06-6"> 部分场景中可以取代RAG的技术</a><a class="nav-link nav-course" href="#c-06-7"> LLM Wiki</a><a class="nav-link nav-course" href="#c-06-8"> RAG相关简历+面试问题辅导</a></div></div><div class="nav-group"><a class="nav-link nav-module" href="#m-7"><span>07</span>AI Coding 带来的范式变革</a><div class="nav-sub"><a class="nav-link nav-course" href="#c-07-1"> 大厂优秀工程师使用AI Coding 的最新方法与经验</a><a class="nav-link nav-course" href="#c-07-2"> 大型软件项目的AI开发与AI重构</a><a class="nav-link nav-course" href="#c-07-3"> AI Coding 中的团队重新分工与新协作模式</a><a class="nav-link nav-course" href="#c-07-4"> 本地模型连接本地Coding Agent 在内网完成开发工作</a></div></div></nav><div class="sidebar-footer"><button class="print-btn" onclick="window.print()">打印 / 存为 PDF</button></div></aside>
 <div class="backdrop" id="backdrop"></div>
 <main class="main">
-<button class="menu-btn" id="menuBtn" aria-label="打开目录"><span></span><span></span><span></span></button>
+<button aria-label="打开目录" class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
 <article class="doc"><header class="hero"><h1>AI 大模型应用开发工程师 7.0</h1><p class="hero-sub">课程大纲 · 7 大模块 · 理论 + 案例 + 实操 + 大项目实战 + 求职辅导</p><div class="hero-chips"><span class="chip">7 大模块</span><span class="chip">40 门课程</span><span class="chip">7 个实战项目</span><span class="chip">4 次求职辅导</span></div></header><section class="overview"><h2>课程总览</h2><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -394,7 +448,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 </tbody>
 </table></div></section><section class="module"><div class="module-head"><span class="module-num">01</span><h2 id="m-1">AI大模型基础</h2></div><blockquote class="module-intro">
 <p>共 5 门课程。</p>
-</blockquote><section class="course cat-theory" data-cat-pending="1" id="c-01-1"><div class="course-head"><span class="course-num">1.1</span><h3 id="c-01-1">从提示工程到RAG：构建大模型的知识与交互基础</h3><span class="badge cat-theory">理论知识</span></div><div class="course-body"><p class="subhead"><strong>1. Prompt Engineering 与 Context Engineering</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-theory" id="c-01-1"><td class="c-num">1.1</td><td class="c-name"><div class="c-title">从提示工程到RAG：构建大模型的知识与交互基础</div></td><td class="c-type"><span class="badge cat-theory">理论知识</span></td><td class="c-body"><p class="subhead"><strong>1. Prompt Engineering 与 Context Engineering</strong></p><ul>
 <li>提示工程基础</li>
 <li>高级提示技巧</li>
 <li>上下文工程（CE）的核心</li>
@@ -404,7 +458,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>私有知识库构建三部曲</li>
 <li>向量数据库（Vector DB）</li>
 <li>RAG的工作流</li>
-</ul></div></section><section class="course cat-theory" data-cat-pending="1" id="c-01-2"><div class="course-head"><span class="course-num">1.2</span><h3 id="c-01-2">Agent：从可控性到自主反思</h3><span class="badge cat-theory">理论知识</span></div><div class="course-body"><p class="subhead"><strong>1. Agent如何控制幻觉、提升任务可控性</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-theory" id="c-01-2"><td class="c-num">1.2</td><td class="c-name"><div class="c-title">Agent：从可控性到自主反思</div></td><td class="c-type"><span class="badge cat-theory">理论知识</span></td><td class="c-body"><p class="subhead"><strong>1. Agent如何控制幻觉、提升任务可控性</strong></p><ul>
 <li>Agent幻觉的成因：识别模型知识边界与推理链条的断裂</li>
 <li>提升可控性1- 利用RAG或工具（Tool-use）进行事实校验</li>
 <li>提升可控性2- 利用Function Calling和JSON模式约束Agent的行为与输出</li>
@@ -414,7 +468,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>自主反思（Self-Reflection）的实现</li>
 <li>案例框架（ReAct）</li>
 <li>自我修正：设计批评家或评估提示来引导Agent自我校准</li>
-</ul></div></section><section class="course cat-theory" data-cat-pending="1" id="c-01-3"><div class="course-head"><span class="course-num">1.3</span><h3 id="c-01-3">多模态前沿：从Agent构建到视频AIGC</h3><span class="badge cat-theory">理论知识</span></div><div class="course-body"><p class="subhead"><strong>1. 多模态Agent的构建要点</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-theory" id="c-01-3"><td class="c-num">1.3</td><td class="c-name"><div class="c-title">多模态前沿：从Agent构建到视频AIGC</div></td><td class="c-type"><span class="badge cat-theory">理论知识</span></td><td class="c-body"><p class="subhead"><strong>1. 多模态Agent的构建要点</strong></p><ul>
 <li>多模态大模型（MLLM）的能力基座：理解GPT5、Gemini等模型的图文理解能力</li>
 <li>核心构建点1：将视觉感知封装为Agent可以调用的工具（Tool）</li>
 <li>核心构建点：处理多模态输入（如图片、音频）的统一表征与分发</li>
@@ -424,7 +478,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>视频理解（Video Understanding）：利用大模型进行场景分割、目标追踪与内容摘要</li>
 <li>视频生成（Video Generation）：文生视频（T2V）模型（如Sora, Kling）的扩散模型原理</li>
 <li>当前挑战与机遇：视频生成的时序一致性、逻辑性、物理规律与算力瓶颈</li>
-</ul></div></section><section class="course cat-basic" data-cat-pending="1" id="c-01-4"><div class="course-head"><span class="course-num">1.4</span><h3 id="c-01-4">AI大模型基本原理及API使用</h3><span class="badge cat-basic">实操基础</span></div><div class="course-body"><p class="subhead"><strong>1. AI大模型基本原理</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-basic" id="c-01-4"><td class="c-num">1.4</td><td class="c-name"><div class="c-title">AI大模型基本原理及API使用</div></td><td class="c-type"><span class="badge cat-basic">实操基础</span></td><td class="c-body"><p class="subhead"><strong>1. AI大模型基本原理</strong></p><ul>
 <li>分析式AI与生成式AI</li>
 <li>从GPT-1到GPT-5</li>
 <li>LLM是如何训练的</li>
@@ -437,7 +491,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>CASE-天气Function-Qwen（了解Function Call）</li>
 <li>CASE-表格提取-Qwen（了解多模态大模型）</li>
 <li>CASE-运维事件处置-Qwen</li>
-</ul></div></section><section class="course cat-basic" data-cat-pending="1" id="c-01-5"><div class="course-head"><span class="course-num">1.5</span><h3 id="c-01-5">AI编程-从入门到精通</h3><span class="badge cat-basic">实操基础</span></div><div class="course-body"><p class="subhead"><strong>1. Cursor编程</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-basic" id="c-01-5"><td class="c-num">1.5</td><td class="c-name"><div class="c-title">AI编程-从入门到精通</div></td><td class="c-type"><span class="badge cat-basic">实操基础</span></td><td class="c-body"><p class="subhead"><strong>1. Cursor编程</strong></p><ul>
 <li>什么是Cursor Rules</li>
 <li>Cursor的主要功能</li>
 </ul><p class="subhead"><strong>2. Cursor编程实战</strong></p><ul>
@@ -447,9 +501,9 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>Trae使用</li>
 <li>CodeBuddy使用</li>
 <li>CASE：多张Excel报表处理</li>
-</ul></div></section></section><section class="module"><div class="module-head"><span class="module-num">02</span><h2 id="m-2">Agent</h2></div><blockquote class="module-intro">
+</ul></td></tr></tbody></table></div></section><section class="module"><div class="module-head"><span class="module-num">02</span><h2 id="m-2">Agent</h2></div><blockquote class="module-intro">
 <p>共 7 门课程，含 2 个实战项目。</p>
-</blockquote><section class="course cat-practice" data-cat-pending="1" id="c-02-1"><div class="course-head"><span class="course-num">2.1</span><h3 id="c-02-1">LLM的推理能力和判断能力：CoT、Function Call 、Structured Output</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 为什么需要推理与判断</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-practice" id="c-02-1"><td class="c-num">2.1</td><td class="c-name"><div class="c-title">LLM的推理能力和判断能力：CoT、Function Call 、Structured Output</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 为什么需要推理与判断</strong></p><ul>
 <li>LLM 概率生成本质；从 Chatbot 到 Agent 的能力跃迁</li>
 </ul><p class="subhead"><strong>2. CoT：让模型分步思考</strong></p><ul>
 <li>Zero-shot / Few-shot CoT、Self-Consistency；适用边界与常见坑</li>
@@ -461,7 +515,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>规划 → 取事实 → 结构化输出；工单处理案例</li>
 </ul><p class="subhead"><strong>6. 实战练习</strong></p><ul>
 <li>设计报销审核助手：规则推理 + 数据查询 + 结构化结果</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-02-2"><div class="course-head"><span class="course-num">2.2</span><h3 id="c-02-2">让Agent动手干活的若干方式：API、MCP、CLI、Skill</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. Agent 动手能力地图</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-02-2"><td class="c-num">2.2</td><td class="c-name"><div class="c-title">让Agent动手干活的若干方式：API、MCP、CLI、Skill</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. Agent 动手能力地图</strong></p><ul>
 <li>从回答问题到改变系统状态；执行层的安全与审计</li>
 </ul><p class="subhead"><strong>2. API：企业级稳定通道</strong></p><ul>
 <li>接入方式、鉴权、限流、幂等；适合 CRM、支付、订单等系统集成</li>
@@ -475,7 +529,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>四种方式对比选型；最小权限、审批、审计、回滚</li>
 </ul><p class="subhead"><strong>7. 实战：设计运维助手 Agent</strong></p><ul>
 <li>API 查监控 + MCP 读日志 + CLI 重启服务 + Skill 出报告</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-02-3"><div class="course-head"><span class="course-num">2.3</span><h3 id="c-02-3">Agent的能力优化与效果评估</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 使用用户使用数据提升Agent能力</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-02-3"><td class="c-num">2.3</td><td class="c-name"><div class="c-title">Agent的能力优化与效果评估</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 使用用户使用数据提升Agent能力</strong></p><ul>
 <li>显式反馈</li>
 <li>隐式反馈</li>
 <li>利用反馈进行RAG或微调</li>
@@ -483,7 +537,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>RAG能力评估（大海捞针）</li>
 <li>多跳推理评估（Multi-Hop）</li>
 <li>业务指标评估</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-02-4"><div class="course-head"><span class="course-num">2.4</span><h3 id="c-02-4">OpenManus开发实战</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>经典通用 Agent 复刻、Web GUI自动化、多角色协作、 企业知识库RAG集成</em></p><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 深度解析 OpenManus 框架</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-02-4"><td class="c-num">2.4</td><td class="c-name"><div class="c-title">OpenManus开发实战</div><p class="subtitle"><em>经典通用 Agent 复刻、Web GUI自动化、多角色协作、 企业知识库RAG集成</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 深度解析 OpenManus 框架</strong></p><ul>
 <li>OpenManus 项目导论</li>
 <li>核心流程：一次“手稿生成”的完整生命周期</li>
 <li>核心模块 Orchestrator</li>
@@ -514,7 +568,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题 Top 清单：环境、调度、记忆、工具、RAG、写作质量、成本延迟</li>
 <li>现场拆解：为什么错、怎么定位、如何修复、如何预防</li>
 <li>生产化建议：权限、日志、评估、并发、安全、成本控制</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-02-5"><div class="course-head"><span class="course-num">2.5</span><h3 id="c-02-5">Harness Engineering</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 编排层、记忆层、执行层、反馈层</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-02-5"><td class="c-num">2.5</td><td class="c-name"><div class="c-title">Harness Engineering</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 编排层、记忆层、执行层、反馈层</strong></p><ul>
 <li>记忆层 (Memory Layer)：赋予AI“持久化大脑”</li>
 <li>执行层 (Execution Layer)：从“能说”到“能做”的飞跃</li>
 <li>编排层 (Orchestration Layer)：让AI学会“规划与协作”</li>
@@ -530,7 +584,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>文件系统隔离：Git Worktree的妙用</li>
 <li>沙箱隔离的四层防护</li>
 <li>权限系统的精细化设计</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-02-6"><div class="course-head"><span class="course-num">2.6</span><h3 id="c-02-6">从0到1复刻一个Codex</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>实现企业私有化 Agent，Agent Loop、工具系统、skills 管理、沙箱安全、长短期记忆管理</em></p><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 核心架构：终端原生编程 Agent，Rust 七层架构；Session / Turn / Step 三级交互；Agent Loop 观察→思考→行动→反馈；关键优化：Prompt Caching、Retained Reasoning、Context Compaction。</strong></p><p class="subhead"><strong>2. 工具系统：apply_patch 原子补丁编辑、shell 命令执行、工具路由与参数校验。</strong></p><p class="subhead"><strong>3. 沙箱安全：OS 级隔离（bubblewrap / Seatbelt / 受限令牌）；三种沙箱模式 + 审批策略；Rules 命令权限控制。</strong></p><p class="subhead"><strong>4. 仓库理解：仓库作为知识图谱按需读取；长上下文 Token 管理。</strong></p><p class="subhead"><strong>5. 状态持久化：SQLite 保存会话 / 线程；支持断点续跑与多前端共享。</strong></p><h4 class="section-head">二、手把手实操带练</h4><p class="subhead"><strong>1. 带练方式：架构拆解 → 演示 → 跟做 → 检查 → 排错</strong></p><p class="subhead"><strong>2. 关键细节全部展示：</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-02-6"><td class="c-num">2.6</td><td class="c-name"><div class="c-title">从0到1复刻一个Codex</div><p class="subtitle"><em>实现企业私有化 Agent，Agent Loop、工具系统、skills 管理、沙箱安全、长短期记忆管理</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 核心架构：终端原生编程 Agent，Rust 七层架构；Session / Turn / Step 三级交互；Agent Loop 观察→思考→行动→反馈；关键优化：Prompt Caching、Retained Reasoning、Context Compaction。</strong></p><p class="subhead"><strong>2. 工具系统：apply_patch 原子补丁编辑、shell 命令执行、工具路由与参数校验。</strong></p><p class="subhead"><strong>3. 沙箱安全：OS 级隔离（bubblewrap / Seatbelt / 受限令牌）；三种沙箱模式 + 审批策略；Rules 命令权限控制。</strong></p><p class="subhead"><strong>4. 仓库理解：仓库作为知识图谱按需读取；长上下文 Token 管理。</strong></p><p class="subhead"><strong>5. 状态持久化：SQLite 保存会话 / 线程；支持断点续跑与多前端共享。</strong></p><h4 class="section-head">二、手把手实操带练</h4><p class="subhead"><strong>1. 带练方式：架构拆解 → 演示 → 跟做 → 检查 → 排错</strong></p><p class="subhead"><strong>2. 关键细节全部展示：</strong></p><ul>
 <li>真实项目结构、Agent Loop 代码、工具 Schema 定义、沙箱配置、SQLite 表设计、上下文压缩策略</li>
 <li>无限循环、工具调用参数错误、补丁应用失败、沙箱权限不足、上下文溢出、状态丢失等问题现场排错</li>
 <li>每一步有输入、输出、检查点、可复用模板</li>
@@ -549,7 +603,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题 Top：</li>
 <li>现场拆解：为什么错、怎么定位、怎么修、怎么预防。</li>
 <li>架构思维复盘：Agent Loop 为什么要用“模型推理 + 工具执行”的迭代模式？Retained Reasoning 和 Context Compaction 解决了什么问题？沙箱为什么需要 OS 级强制执行而不是软限制？apply_patch 为什么比直接写文件更安全？</li>
-</ul></div></section><section class="course cat-coach" data-cat-pending="1" id="c-02-7"><div class="course-head"><span class="course-num">2.7</span><h3 id="c-02-7">Agent相关简历+面试问题辅导</h3><span class="badge cat-coach">专项求职辅导</span></div><div class="course-body"><ul>
+</ul></td></tr><tr class="course-row cat-coach" id="c-02-7"><td class="c-num">2.7</td><td class="c-name"><div class="c-title">Agent相关简历+面试问题辅导</div></td><td class="c-type"><span class="badge cat-coach">专项求职辅导</span></td><td class="c-body"><ul>
 <li>一分钟讲清楚Agent的定义</li>
 <li>你如何处理Agent的幻觉问题？</li>
 <li>在你的项目中，Agent的‘状态’是如何管理的？</li>
@@ -564,9 +618,9 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>如何评估检索效果</li>
 <li>如何收集用户使用数据</li>
 <li>Agent设计哲学</li>
-</ul></div></section></section><section class="module"><div class="module-head"><span class="module-num">03</span><h2 id="m-3">模型部署及高并发</h2></div><blockquote class="module-intro">
+</ul></td></tr></tbody></table></div></section><section class="module"><div class="module-head"><span class="module-num">03</span><h2 id="m-3">模型部署及高并发</h2></div><blockquote class="module-intro">
 <p>共 4 门课程，含 1 个实战项目。</p>
-</blockquote><section class="course cat-practice" data-cat-pending="1" id="c-03-1"><div class="course-head"><span class="course-num">3.1</span><h3 id="c-03-1">企业级AI部署：从硬件选型到框架选择</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 企业级 AI 硬件的选型，规划与优化</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-practice" id="c-03-1"><td class="c-num">3.1</td><td class="c-name"><div class="c-title">企业级AI部署：从硬件选型到框架选择</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 企业级 AI 硬件的选型，规划与优化</strong></p><ul>
 <li>GPU 选型策略：对比 H100, A100, L40S, 4090 等主流GPU</li>
 <li>CPU 与内存配比：分析 CPU 对 Tokenization 预处理、请求调度的影响，以及内存大小如何限制并发处理能力。</li>
 <li>网络基础设施：探讨 RoCE (RDMA) vs. TCP/IP 在多节点/多卡（如张量并行）推理中的延迟和带宽瓶颈。</li>
@@ -576,7 +630,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>vLLM：高吞吐推理引擎的核心优势（PagedAttention）</li>
 <li>SGLang：在复杂控制流（如 RAG、CoT、Agents）任务中的高性能特性，及其与 vLLM 的差异。</li>
 <li>选型对比</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-03-2"><div class="course-head"><span class="course-num">3.2</span><h3 id="c-03-2">AI服务核心：高并发原理与性能监控调优</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 高并发的AI服务原理（KV Cache，vLLM 及 PagedAttention 原理）</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-03-2"><td class="c-num">3.2</td><td class="c-name"><div class="c-title">AI服务核心：高并发原理与性能监控调优</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 高并发的AI服务原理（KV Cache，vLLM 及 PagedAttention 原理）</strong></p><ul>
 <li>KV Cache 瓶颈</li>
 <li>PagedAttention 核心思想</li>
 <li>vLLM 的实现</li>
@@ -587,7 +641,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>监控工具栈</li>
 <li>vLLM 性能调优</li>
 <li>瓶颈定位：分析和识别推理服务中的常见瓶颈</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-03-3"><div class="course-head"><span class="course-num">3.3</span><h3 id="c-03-3">SGLang 深度优化：Radix 缓存与复杂任务的极致吞吐</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. SGLang 的缓存优化及 Radix Tree 原理及运行时高级抽象</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-03-3"><td class="c-num">3.3</td><td class="c-name"><div class="c-title">SGLang 深度优化：Radix 缓存与复杂任务的极致吞吐</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. SGLang 的缓存优化及 Radix Tree 原理及运行时高级抽象</strong></p><ul>
 <li>Radix Tree (基数树) 原理</li>
 <li>SGLang 的 RadixAttention</li>
 <li>运行时高级抽象 (Frontend/Backend)</li>
@@ -597,7 +651,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>复杂控制流优化</li>
 <li>多租户与智能调度</li>
 <li>SGLang 与 vLLM 在执行中的差异</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-03-4"><div class="course-head"><span class="course-num">3.4</span><h3 id="c-03-4">企业级LLM推理服务实战</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>私有化模型高并发部署，vLLM吞吐/延迟调优、KV-Cache优化、K8s弹性调度、Locust压测、Prometheus监控、GPU利用率与Token成本分析</em></p><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 推理框架选型：vLLM（高吞吐，PagedAttention + Continuous Batching）、TGI（企业级稳定性优先）、TensorRT-LLM（NVIDIA 硬件极致加速）、SGLang（结构化输出场景）</strong></p><p class="subhead"><strong>2. 核心优化技术：KV-Cache 调优（量化、分块预填充、前缀缓存、滑动窗口）、模型量化（INT8/INT4/AWQ）、连续批处理、投机解码</strong></p><p class="subhead"><strong>3. 服务化架构：FastAPI 异步网关 + 推理引擎 + 负载均衡 + 分层缓存</strong></p><p class="subhead"><strong>4. 弹性伸缩与高可用：GPU 节点自动扩缩容、PD 分离部署、多级 KV 缓存管理</strong></p><p class="subhead"><strong>5. 监控与可观测性：Prometheus 指标（TTFT、吞吐量、KV Cache 命中率、GPU 利用率）+ Grafana 大盘 + 告警</strong></p><p class="subhead"><strong>6. 成本优化：量化压缩、请求路由（按难度分发到不同规模模型）、弹性资源调度</strong></p><h4 class="section-head">二、实操带练</h4><p class="subhead"><strong>1. 带练方式：环境搭建 → 单机部署 → 性能调优 → 集群扩展 → 监控接入 → 压测验收</strong></p><p class="subhead"><strong>2. 关键细节</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-03-4"><td class="c-num">3.4</td><td class="c-name"><div class="c-title">企业级LLM推理服务实战</div><p class="subtitle"><em>私有化模型高并发部署，vLLM吞吐/延迟调优、KV-Cache优化、K8s弹性调度、Locust压测、Prometheus监控、GPU利用率与Token成本分析</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 推理框架选型：vLLM（高吞吐，PagedAttention + Continuous Batching）、TGI（企业级稳定性优先）、TensorRT-LLM（NVIDIA 硬件极致加速）、SGLang（结构化输出场景）</strong></p><p class="subhead"><strong>2. 核心优化技术：KV-Cache 调优（量化、分块预填充、前缀缓存、滑动窗口）、模型量化（INT8/INT4/AWQ）、连续批处理、投机解码</strong></p><p class="subhead"><strong>3. 服务化架构：FastAPI 异步网关 + 推理引擎 + 负载均衡 + 分层缓存</strong></p><p class="subhead"><strong>4. 弹性伸缩与高可用：GPU 节点自动扩缩容、PD 分离部署、多级 KV 缓存管理</strong></p><p class="subhead"><strong>5. 监控与可观测性：Prometheus 指标（TTFT、吞吐量、KV Cache 命中率、GPU 利用率）+ Grafana 大盘 + 告警</strong></p><p class="subhead"><strong>6. 成本优化：量化压缩、请求路由（按难度分发到不同规模模型）、弹性资源调度</strong></p><h4 class="section-head">二、实操带练</h4><p class="subhead"><strong>1. 带练方式：环境搭建 → 单机部署 → 性能调优 → 集群扩展 → 监控接入 → 压测验收</strong></p><p class="subhead"><strong>2. 关键细节</strong></p><ul>
 <li>真实启动参数、Docker 配置、K8s YAML、Prometheus 指标名、压测脚本</li>
 <li>OOM 崩溃、延迟飙升、吞吐上不去、前缀缓存不命中、PD 分离配置错误等问题现场排错</li>
 <li>每一步有输入、输出、检查点、可复用配置模板</li>
@@ -614,9 +668,9 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题复盘</li>
 <li>现场拆解：为什么错、怎么定位、怎么修、怎么预防。</li>
 <li>架构思维复盘：vLLM 的 PagedAttention 为什么能减少碎片？Continuous Batching 和 Static Batching 的本质区别是什么？PD 分离解决什么问题？什么时候该用量化，什么时候不该用？</li>
-</ul></div></section></section><section class="module"><div class="module-head"><span class="module-num">04</span><h2 id="m-4">开发框架</h2></div><blockquote class="module-intro">
+</ul></td></tr></tbody></table></div></section><section class="module"><div class="module-head"><span class="module-num">04</span><h2 id="m-4">开发框架</h2></div><blockquote class="module-intro">
 <p>共 6 门课程。</p>
-</blockquote><section class="course cat-practice" data-cat-pending="1" id="c-04-1"><div class="course-head"><span class="course-num">4.1</span><h3 id="c-04-1">LangChain：多任务应用开发</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. LangChain多任务应用开发</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-practice" id="c-04-1"><td class="c-num">4.1</td><td class="c-name"><div class="c-title">LangChain：多任务应用开发</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. LangChain多任务应用开发</strong></p><ul>
 <li>Models, Prompts, Memory, Indexes, Chains, Agents</li>
 <li>LangChain中的tools (serpapi, llm-math)</li>
 <li>LangChain中的Memory</li>
@@ -626,7 +680,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>CASE：工具链组合设计 （LangChain Agent）</li>
 <li>CASE：搭建故障诊断Agent（LangChain Agent）</li>
 <li>CASE：工具链组合设计 （LCEL）</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-04-2"><div class="course-head"><span class="course-num">4.2</span><h3 id="c-04-2">LangGraph：复杂应用流程编排</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 为什么需要 LangGraph</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-04-2"><td class="c-num">4.2</td><td class="c-name"><div class="c-title">LangGraph：复杂应用流程编排</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 为什么需要 LangGraph</strong></p><ul>
 <li>从 Chain 到 Graph：线性链的局限与循环图的价值</li>
 <li>核心思想：显式状态图，节点干活，边控制流转</li>
 <li>与 LangChain 的关系：组件工具包 vs 编排运行时</li>
@@ -648,7 +702,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>故障自愈系统</li>
 <li>Agentic RAG：自校正、多跳推理</li>
 <li>智能工单：Human-in-the-Loop 工作流</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-04-3"><div class="course-head"><span class="course-num">4.3</span><h3 id="c-04-3">AI框架设计与选型</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 自研框架设计思路</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-04-3"><td class="c-num">4.3</td><td class="c-name"><div class="c-title">AI框架设计与选型</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 自研框架设计思路</strong></p><ul>
 <li>核心组件抽象：如何设计模块化、插件化与可扩展的框架结构</li>
 <li>数据流与控制流：定义Agent、Tools与Models的标准化交互管线</li>
 <li>状态管理与性能考量：异步处理、缓存机制与日志监控的设计</li>
@@ -656,7 +710,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>LlamaIndex深度解析</li>
 <li>AutoGen多智能体框架</li>
 <li>框架选型对比：LangChain vs. LlamaIndex vs. AutoGen的适用场景与优劣</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-04-4"><div class="course-head"><span class="course-num">4.4</span><h3 id="c-04-4">神经网络基础与Tensorflow实战</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 神经网络基础</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-04-4"><td class="c-num">4.4</td><td class="c-name"><div class="c-title">神经网络基础与Tensorflow实战</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 神经网络基础</strong></p><ul>
 <li>神经网络结构</li>
 <li>激活函数</li>
 <li>损失函数</li>
@@ -670,7 +724,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>TensorFlow Serving部署与推理</li>
 <li>使用Keras构建简单神经网络</li>
 <li>使用Keras进行二手车价格预测</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-04-5"><div class="course-head"><span class="course-num">4.5</span><h3 id="c-04-5">Pytorch与视觉检测</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. PyTorch的核心概念</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-04-5"><td class="c-num">4.5</td><td class="c-name"><div class="c-title">Pytorch与视觉检测</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. PyTorch的核心概念</strong></p><ul>
 <li>PyTorch的张量与自动求导机制</li>
 <li>PyTorch的动态图与静态图</li>
 </ul><p class="subhead"><strong>2. PyTorch的分布式训练</strong></p><ul>
@@ -685,7 +739,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>从Yolov1到Yolov12</li>
 <li>ultralytics：基于pytorch的视觉检测工具</li>
 <li>Project：钢铁表面缺陷检测</li>
-</ul></div></section><section class="course cat-coach" data-cat-pending="1" id="c-04-6"><div class="course-head"><span class="course-num">4.6</span><h3 id="c-04-6">开发框架相关简历+面试问题辅导</h3><span class="badge cat-coach">专项求职辅导</span></div><div class="course-body"><ul>
+</ul></td></tr><tr class="course-row cat-coach" id="c-04-6"><td class="c-num">4.6</td><td class="c-name"><div class="c-title">开发框架相关简历+面试问题辅导</div></td><td class="c-type"><span class="badge cat-coach">专项求职辅导</span></td><td class="c-body"><ul>
 <li>LangChain解决了什么问题？</li>
 <li>LangChain 六大核心组件的职责与交互关系是什么</li>
 <li>如何使用LangChain构建一个RAG系统</li>
@@ -702,9 +756,9 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>PyTorch的动态图机制（Eager Execution）是什么？它与静态图有何区别？</li>
 <li>TensorFlow 2.x的Keras API与TF 1.x的Session/Graph模式有何不同？</li>
 <li>在LLM时代，你如何看待TensorFlow和PyTorch这两个框架的优劣和生态？</li>
-</ul></div></section></section><section class="module"><div class="module-head"><span class="module-num">05</span><h2 id="m-5">模型训练与微调</h2></div><blockquote class="module-intro">
+</ul></td></tr></tbody></table></div></section><section class="module"><div class="module-head"><span class="module-num">05</span><h2 id="m-5">模型训练与微调</h2></div><blockquote class="module-intro">
 <p>共 6 门课程，含 1 个实战项目。</p>
-</blockquote><section class="course cat-practice" data-cat-pending="1" id="c-05-1"><div class="course-head"><span class="course-num">5.1</span><h3 id="c-05-1">LLM微调原理</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. LLM的微调原理</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-practice" id="c-05-1"><td class="c-num">5.1</td><td class="c-name"><div class="c-title">LLM微调原理</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. LLM的微调原理</strong></p><ul>
 <li>高效微调的方法</li>
 <li>LoRA的数学原理</li>
 <li>LoRA算法的核心假设</li>
@@ -718,7 +772,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>微调显存估算方法</li>
 <li>LoRA显存优化与计算示例</li>
 <li>微调后的模型评估</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-05-2"><div class="course-head"><span class="course-num">5.2</span><h3 id="c-05-2">高质量微调数据工程与评估</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 微调数据的收集、清洗、标准</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-05-2"><td class="c-num">5.2</td><td class="c-name"><div class="c-title">高质量微调数据工程与评估</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 微调数据的收集、清洗、标准</strong></p><ul>
 <li>数据收集策略</li>
 <li>数据清洗核心流程</li>
 <li>数据标注规范</li>
@@ -728,7 +782,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>自动化评估指标</li>
 <li>基准测试（Benchmark）评估</li>
 <li>人工评估的必要性</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-05-3"><div class="course-head"><span class="course-num">5.3</span><h3 id="c-05-3">LLM模型蒸馏与微调实操</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. LLM的模型蒸馏</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-05-3"><td class="c-num">5.3</td><td class="c-name"><div class="c-title">LLM模型蒸馏与微调实操</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. LLM的模型蒸馏</strong></p><ul>
 <li>知识蒸馏的核心思想</li>
 <li>蒸馏的目的与价值</li>
 <li>经典蒸馏方法</li>
@@ -738,7 +792,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>教师-学生模型的选择</li>
 <li>任务蒸馏演练</li>
 <li>评估蒸馏效果</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-05-4"><div class="course-head"><span class="course-num">5.4</span><h3 id="c-05-4">视觉与多模态模型</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 多模态模型与视觉识别模型</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-05-4"><td class="c-num">5.4</td><td class="c-name"><div class="c-title">视觉与多模态模型</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 多模态模型与视觉识别模型</strong></p><ul>
 <li>视觉识别（CV）的三大核心任务</li>
 <li>VLM在行业中的应用</li>
 <li>视频理解SOTA</li>
@@ -748,7 +802,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>目标检测数据集的准备与标注</li>
 <li>训练自定义YOLO模型</li>
 <li>评估模型性能指标</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-05-5"><div class="course-head"><span class="course-num">5.5</span><h3 id="c-05-5">微调小型LLM进行Prompt安全过滤</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>安全公司真实微调案例，微调数据整理，Lora/全量微调，自动化安全评估</em></p><h4 class="section-head">一、实战内容</h4><p>核心思路：用小型 LLM 做安全过滤器，本地部署、低延迟、抗绕过，补主模型安全短板。</p><p>数据构建：benign / jailbreak / injection 三分类；中英文攻击样本 + 边界样本；清洗、去重、划分训练/验证/测试。</p><p>微调实战：Qwen2.5 0.5B/1.5B + LoRA/QLoRA，训练二分类 / 三分类安全检测器。</p><p>评估调优：F1、误报、漏报；困难样本二次微调；阈值调优与对抗测试。</p><p>部署集成：FastAPI / Streamlit 实时过滤，作为 Agent / RAG 的输入前置层。</p><h4 class="section-head">二、手把手实操带练</h4><p class="subhead"><strong>1. 带练方式：讲解 → 演示 → 跟做 → 检查 → 排错。</strong></p><p class="subhead"><strong>2. 关键细节</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-05-5"><td class="c-num">5.5</td><td class="c-name"><div class="c-title">微调小型LLM进行Prompt安全过滤</div><p class="subtitle"><em>安全公司真实微调案例，微调数据整理，Lora/全量微调，自动化安全评估</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p>核心思路：用小型 LLM 做安全过滤器，本地部署、低延迟、抗绕过，补主模型安全短板。</p><p>数据构建：benign / jailbreak / injection 三分类；中英文攻击样本 + 边界样本；清洗、去重、划分训练/验证/测试。</p><p>微调实战：Qwen2.5 0.5B/1.5B + LoRA/QLoRA，训练二分类 / 三分类安全检测器。</p><p>评估调优：F1、误报、漏报；困难样本二次微调；阈值调优与对抗测试。</p><p>部署集成：FastAPI / Streamlit 实时过滤，作为 Agent / RAG 的输入前置层。</p><h4 class="section-head">二、手把手实操带练</h4><p class="subhead"><strong>1. 带练方式：讲解 → 演示 → 跟做 → 检查 → 排错。</strong></p><p class="subhead"><strong>2. 关键细节</strong></p><ul>
 <li>真实数据格式、LoRA 配置、训练脚本、评估代码、阈值调优策略</li>
 <li>数据标签噪声、边界样本误判、过拟合、误报漏报失衡、新型攻击绕过等问题现场排错</li>
 <li>每一步有输入、输出、检查点、可复用模板</li>
@@ -766,7 +820,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题复盘</li>
 <li>现场拆解：为什么错、怎么定位、怎么修、怎么预防。</li>
 <li>安全思维复盘：数据是安全过滤的天花板，F1 比 accuracy 更重要，误报和漏报的代价不一样，安全过滤必须持续对抗更新。</li>
-</ul></div></section><section class="course cat-coach" data-cat-pending="1" id="c-05-6"><div class="course-head"><span class="course-num">5.6</span><h3 id="c-05-6">模型训练与微调相关简历+面试问题辅导</h3><span class="badge cat-coach">专项求职辅导</span></div><div class="course-body"><ul>
+</ul></td></tr><tr class="course-row cat-coach" id="c-05-6"><td class="c-num">5.6</td><td class="c-name"><div class="c-title">模型训练与微调相关简历+面试问题辅导</div></td><td class="c-type"><span class="badge cat-coach">专项求职辅导</span></td><td class="c-body"><ul>
 <li>谈谈你对预训练和微调的理解</li>
 <li>什么是全参数微调</li>
 <li>为什么需要PEFT</li>
@@ -784,9 +838,9 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>CV的经典三大任务（分类、检测、分割）和多模态VQA（视觉问答）有什么不同？</li>
 <li>YOLO的数据集是怎么标注和准备的？</li>
 <li>对于一个工业质检任务，你认为用 YOLO 和用 Qwen-VL，它们各自的优缺点是什么？</li>
-</ul></div></section></section><section class="module"><div class="module-head"><span class="module-num">06</span><h2 id="m-6">RAG</h2></div><blockquote class="module-intro">
+</ul></td></tr></tbody></table></div></section><section class="module"><div class="module-head"><span class="module-num">06</span><h2 id="m-6">RAG</h2></div><blockquote class="module-intro">
 <p>共 8 门课程，含 2 个实战项目。</p>
-</blockquote><section class="course cat-practice" data-cat-pending="1" id="c-06-1"><div class="course-head"><span class="course-num">6.1</span><h3 id="c-06-1">Embeddings和向量数据库</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. Embeddings模型及向量化</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-practice" id="c-06-1"><td class="c-num">6.1</td><td class="c-name"><div class="c-title">Embeddings和向量数据库</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. Embeddings模型及向量化</strong></p><ul>
 <li>什么是Embedding</li>
 <li>Word Embedding</li>
 <li>余弦相似度计算</li>
@@ -802,7 +856,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>如何将数据导入向量数据库</li>
 <li>Embedding与原数据导入Faiss</li>
 <li>不同向量数据库的功能与性能比较</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-06-2"><div class="course-head"><span class="course-num">6.2</span><h3 id="c-06-2">RAG技术与应用</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. RAG检索增强生成的原理及流程</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-06-2"><td class="c-num">6.2</td><td class="c-name"><div class="c-title">RAG技术与应用</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. RAG检索增强生成的原理及流程</strong></p><ul>
 <li>大模型开发的三种范式</li>
 <li>什么是RAG技术？它如何增强大模型的生成能力</li>
 <li>RAG的核心原理与流程</li>
@@ -817,7 +871,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>场景3：知识库健康度检查</li>
 <li>场景4：知识库版本管理与性能比较</li>
 <li>如何提升RAG质量</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-06-3"><div class="course-head"><span class="course-num">6.3</span><h3 id="c-06-3">RAG多模态数据处理</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 多模态数据处理：PDF、Word、网页等图文数据</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-06-3"><td class="c-num">6.3</td><td class="c-name"><div class="c-title">RAG多模态数据处理</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 多模态数据处理：PDF、Word、网页等图文数据</strong></p><ul>
 <li>PDF 文档解析：挑战与策略</li>
 <li>Word文档解析</li>
 <li>网页数据解析</li>
@@ -829,7 +883,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>GraphRAG使用</li>
 <li>全局搜索</li>
 <li>局部搜索</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-06-4"><div class="course-head"><span class="course-num">6.4</span><h3 id="c-06-4">RAG调优</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 混合检索的适用场景及具体方法</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-06-4"><td class="c-num">6.4</td><td class="c-name"><div class="c-title">RAG调优</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 混合检索的适用场景及具体方法</strong></p><ul>
 <li>为什么需要混合检索</li>
 <li>常见的混合检索方法</li>
 <li>关键词（BM25）+ 向量检索（Embedding）</li>
@@ -841,7 +895,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>生成阶段</li>
 <li>RAG 效果评估：如何量化好与坏</li>
 <li>持续优化的评估实践</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-06-5"><div class="course-head"><span class="course-num">6.5</span><h3 id="c-06-5">从0到1复刻一个NotebookLM</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>多模态知识库、引用式RAG、会话状态追踪、播客生成</em></p><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. NotebookLM 核心拆解</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-06-5"><td class="c-num">6.5</td><td class="c-name"><div class="c-title">从0到1复刻一个NotebookLM</div><p class="subtitle"><em>多模态知识库、引用式RAG、会话状态追踪、播客生成</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. NotebookLM 核心拆解</strong></p><ul>
 <li>来源锚定 RAG：只从上传资料中检索并回答</li>
 <li>多模态摄取：PDF、音频、网页、YouTube 统一处理</li>
 <li>引用优先问答：回答带 [1]、[2] 可点击引用</li>
@@ -872,7 +926,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题复盘</li>
 <li>现场拆解：为什么错、怎么定位、怎么修、怎么预防。</li>
 <li>架构思维复盘：为什么用 Milvus 而不是 FAISS？Zep 记忆层解决什么问题？引用优先如何降低幻觉？播客生成中脚本和 TTS 怎么配合？</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-06-6"><div class="course-head"><span class="course-num">6.6</span><h3 id="c-06-6">部分场景中可以取代RAG的技术</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. Long-Context LLM</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-06-6"><td class="c-num">6.6</td><td class="c-name"><div class="c-title">部分场景中可以取代RAG的技术</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. Long-Context LLM</strong></p><ul>
 <li>“上下文即知识”的回归</li>
 <li>实战场景：全量知识注入</li>
 <li>成本与性能的权衡</li>
@@ -884,7 +938,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>RAG的致命缺陷</li>
 <li>LLM Wiki范式</li>
 <li>自进化机制</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-06-7"><div class="course-head"><span class="course-num">6.7</span><h3 id="c-06-7">LLM Wiki</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>下一代知识库，自动化知识编译流水线，Raw→Schema语义映射、多源异构融合、版本化增量更新</em></p><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 结构化、统一口径、双向链接、去重的 Wiki 文档</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-06-7"><td class="c-num">6.7</td><td class="c-name"><div class="c-title">LLM Wiki</div><p class="subtitle"><em>下一代知识库，自动化知识编译流水线，Raw→Schema语义映射、多源异构融合、版本化增量更新</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p class="subhead"><strong>1. 结构化、统一口径、双向链接、去重的 Wiki 文档</strong></p><ul>
 <li>统一口径与结构化</li>
 <li>双向链接与知识图谱</li>
 <li>智能去重与冲突解决</li>
@@ -919,7 +973,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题复盘</li>
 <li>现场拆解：为什么错、怎么定位、怎么修、怎么预防。</li>
 <li>编译器思维复盘：Raw 是源码，Schema 是语法，Wiki 是编译产物，索引是符号表，检索是运行时。从 RAG 到编译器模式，核心不是“找碎片”，而是“先编译，再查询”</li>
-</ul></div></section><section class="course cat-coach" data-cat-pending="1" id="c-06-8"><div class="course-head"><span class="course-num">6.8</span><h3 id="c-06-8">RAG相关简历+面试问题辅导</h3><span class="badge cat-coach">专项求职辅导</span></div><div class="course-body"><ul>
+</ul></td></tr><tr class="course-row cat-coach" id="c-06-8"><td class="c-num">6.8</td><td class="c-name"><div class="c-title">RAG相关简历+面试问题辅导</div></td><td class="c-type"><span class="badge cat-coach">专项求职辅导</span></td><td class="c-body"><ul>
 <li>你能谈谈大模型应用开发的三种主要模式吗？</li>
 <li>文档分块有哪些策略？你为什么选择用这个策略？</li>
 <li>你能画一下 RAG 的系统架构图吗？并解释一下关键步骤。</li>
@@ -931,9 +985,9 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>检索召回了 20 条文档，你怎么确保喂给 LLM 的是最好的 3 条？</li>
 <li>系统上线后，你怎么维护和迭代你的知识库？</li>
 <li>你如何评估一个 RAG 系统的好坏？</li>
-</ul></div></section></section><section class="module"><div class="module-head"><span class="module-num">07</span><h2 id="m-7">AI Coding 带来的范式变革</h2></div><blockquote class="module-intro">
+</ul></td></tr></tbody></table></div></section><section class="module"><div class="module-head"><span class="module-num">07</span><h2 id="m-7">AI Coding 带来的范式变革</h2></div><blockquote class="module-intro">
 <p>共 4 门课程，含 1 个实战项目。</p>
-</blockquote><section class="course cat-practice" data-cat-pending="1" id="c-07-1"><div class="course-head"><span class="course-num">7.1</span><h3 id="c-07-1">大厂优秀工程师使用AI Coding 的最新方法与经验</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 用确定性驾驭概率性</strong></p><ul>
+</blockquote><div class="table-wrap course-table-wrap"><table class="course-table"><thead><tr><th class="col-num">序号</th><th class="col-name">课程名称</th><th class="col-type">类型</th><th class="col-body">课程核心内容</th></tr></thead><tbody><tr class="course-row cat-practice" id="c-07-1"><td class="c-num">7.1</td><td class="c-name"><div class="c-title">大厂优秀工程师使用AI Coding 的最新方法与经验</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 用确定性驾驭概率性</strong></p><ul>
 <li>告别“感觉式编程”</li>
 <li>“Spec Coding”三铁律</li>
 <li>渐进式复杂度管理</li>
@@ -949,7 +1003,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>AI的自我审查与优化</li>
 <li>人的最终决策权</li>
 <li>从“超级个体”到“超级团队”</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-07-2"><div class="course-head"><span class="course-num">7.2</span><h3 id="c-07-2">大型软件项目的AI开发与AI重构</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 从“代码实现者”到“系统架构师”的思维跃迁</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-07-2"><td class="c-num">7.2</td><td class="c-name"><div class="c-title">大型软件项目的AI开发与AI重构</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 从“代码实现者”到“系统架构师”的思维跃迁</strong></p><ul>
 <li>演进式设计</li>
 <li>上下文工程</li>
 <li>AI作为“活文档”与“知识导航”</li>
@@ -961,7 +1015,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>AI的自我反思与对抗性测试</li>
 <li>人的最终决策权</li>
 <li>从“超级个体”到“超级团队”的工程文化</li>
-</ul></div></section><section class="course cat-practice" data-cat-pending="1" id="c-07-3"><div class="course-head"><span class="course-num">7.3</span><h3 id="c-07-3">AI Coding 中的团队重新分工与新协作模式</h3><span class="badge cat-practice">理论知识+案例详解+实操</span></div><div class="course-body"><p class="subhead"><strong>1. 从“职能专家”到“AI指挥官”</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-practice" id="c-07-3"><td class="c-num">7.3</td><td class="c-name"><div class="c-title">AI Coding 中的团队重新分工与新协作模式</div></td><td class="c-type"><span class="badge cat-practice">理论知识+案例详解+实操</span></td><td class="c-body"><p class="subhead"><strong>1. 从“职能专家”到“AI指挥官”</strong></p><ul>
 <li>Spec架构师</li>
 <li>AI训练师</li>
 <li>质量验证师</li>
@@ -975,7 +1029,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 </ul><p class="subhead"><strong>4. 文化重塑</strong></p><ul>
 <li>建立AI辅助的团队学习文化</li>
 <li>建立AI辅助的团队学习文化</li>
-</ul></div></section><section class="course cat-project" data-cat-pending="1" id="c-07-4"><div class="course-head"><span class="course-num">7.4</span><h3 id="c-07-4">本地模型连接本地Coding Agent 在内网完成开发工作</h3><span class="badge cat-project">大项目实战</span></div><div class="course-body"><p class="subtitle"><em>低成本本地Vibe Coding方案，消费级显卡可用，数据不出域隐私保护、代码执行安全沙箱、操作审计与合规闭环</em></p><h4 class="section-head">一、实战内容</h4><p>核心逻辑：本地模型运行时（Ollama / llama.cpp / vLLM）+ 本地 Coding Agent（OpenCode / Aider / Continue.dev / 迅码）+ 内网安全沙箱，三层组合实现“数据不出域”的 AI 开发闭环。</p><p>模型层：Qwen3-Coder 系列 / DeepSeek 系列 / Code Llama；GGUF 量化在消费级硬件上跑通 7B–32B 模型；通过 OpenAI 兼容 API 暴露推理端点。</p><p>Agent层：终端型（OpenCode、Aider、迅码）、IDE 型（Continue.dev、Cline）、可私有化型（迅码支持离线安装包、内网网关、信创适配）。</p><p>安全层：Docker 沙箱隔离、出站防火墙（iptables 默认 DROP + 内网白名单）、仓库只读挂载、操作审计链、命令白名单与审批策略。</p><p>闭环流程：内网服务器部署本地模型 → Agent 连接本地推理端点 → 沙箱内读写代码 → 执行测试 → 产出变更 → 审计留痕。</p><h4 class="section-head">二、手把手实操带练</h4><p class="subhead"><strong>1. 带练方式：环境评估 → 模型部署 → Agent 连接 → 沙箱加固 → 端到端跑通 → 安全验收</strong></p><p class="subhead"><strong>2. 关键细节</strong></p><ul>
+</ul></td></tr><tr class="course-row cat-project" id="c-07-4"><td class="c-num">7.4</td><td class="c-name"><div class="c-title">本地模型连接本地Coding Agent 在内网完成开发工作</div><p class="subtitle"><em>低成本本地Vibe Coding方案，消费级显卡可用，数据不出域隐私保护、代码执行安全沙箱、操作审计与合规闭环</em></p></td><td class="c-type"><span class="badge cat-project">大项目实战</span></td><td class="c-body"><h4 class="section-head">一、实战内容</h4><p>核心逻辑：本地模型运行时（Ollama / llama.cpp / vLLM）+ 本地 Coding Agent（OpenCode / Aider / Continue.dev / 迅码）+ 内网安全沙箱，三层组合实现“数据不出域”的 AI 开发闭环。</p><p>模型层：Qwen3-Coder 系列 / DeepSeek 系列 / Code Llama；GGUF 量化在消费级硬件上跑通 7B–32B 模型；通过 OpenAI 兼容 API 暴露推理端点。</p><p>Agent层：终端型（OpenCode、Aider、迅码）、IDE 型（Continue.dev、Cline）、可私有化型（迅码支持离线安装包、内网网关、信创适配）。</p><p>安全层：Docker 沙箱隔离、出站防火墙（iptables 默认 DROP + 内网白名单）、仓库只读挂载、操作审计链、命令白名单与审批策略。</p><p>闭环流程：内网服务器部署本地模型 → Agent 连接本地推理端点 → 沙箱内读写代码 → 执行测试 → 产出变更 → 审计留痕。</p><h4 class="section-head">二、手把手实操带练</h4><p class="subhead"><strong>1. 带练方式：环境评估 → 模型部署 → Agent 连接 → 沙箱加固 → 端到端跑通 → 安全验收</strong></p><p class="subhead"><strong>2. 关键细节</strong></p><ul>
 <li>真实启动命令、配置文件、Docker Compose、iptables 规则、Continue.dev config.json、Aider 环境变量</li>
 <li>模型加载 OOM、Agent 连接超时、沙箱权限过紧导致正常命令被拦、出站防火墙误杀内网依赖、上下文溢出等问题现场排错</li>
 <li>每一步有输入、输出、检查点、可复用配置模板</li>
@@ -993,14 +1047,14 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
 <li>高频问题复盘</li>
 <li>现场拆解：为什么错、怎么定位、怎么修、怎么预防。</li>
 <li>架构思维复盘：为什么本地 Agent 必须配出站防火墙？Docker 只读挂载和可写卷的边界怎么划？量化等级对代码生成质量的实际影响有多大？审计链为什么是内网开发合规的硬要求？</li>
-</ul></div></section></section></article>
+</ul></td></tr></tbody></table></div></section></article>
 <footer class="page-footer">
 <p>AI 大模型应用开发工程师 7.0 · 课程大纲</p>
 <p>本页由飞书原始表格整理生成</p>
 </footer>
 </main>
 </div>
-<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<button aria-label="回到顶部" class="to-top" id="toTop">↑</button>
 <script>
 (function () {
   var sidebar = document.getElementById('sidebar');
@@ -1053,7 +1107,7 @@ tbody td:first-child{font-weight:600;color:#1e293b;white-space:nowrap}
   document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) {
     links[a.getAttribute('href').slice(1)] = a;
   });
-  var targets = document.querySelectorAll('h2[id^="m-"], section.course[id^="c-"]');
+  var targets = document.querySelectorAll('h2[id^="m-"], section.course[id^="c-"], tr.course-row[id^="c-"]');
   if ('IntersectionObserver' in window) {
     var current = null;
     var io = new IntersectionObserver(function (entries) {
