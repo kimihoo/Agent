@@ -15,10 +15,12 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import sys
 import urllib.request
+from collections import Counter
 from typing import Any, Callable, get_type_hints
 
 # ---------------------------------------------------------------------------
@@ -53,6 +55,52 @@ def tool(fn: Callable) -> Callable:
 _WEATHER = {"北京": "晴，18°C，北风 2 级", "上海": "多云，22°C，东南风 1 级"}
 _TODOS: list[str] = []
 
+# 小型本地语料：真实检索这些数据，不再返回固定字符串。
+_NOTES = [
+    {"title": "部署流程", "text": "部署前先跑 migrate，再滚动重启；重启前确认数据库备份。"},
+    {"title": "部署失败回滚", "text": "保留上一版本镜像 tag，回滚后检查 migrate 是否兼容旧版本。"},
+    {"title": "预发监控", "text": "预发环境缺少监控告警，需要补错误率和接口延迟告警。"},
+    {"title": "本地开发环境", "text": "环境变量放在 .env，不要提交到 git；启动前先检查端口占用。"},
+    {"title": "ReAct 调试", "text": "先看轨迹里的 Observation，再决定改工具还是改 prompt。"},
+]
+
+
+def _tokenize(text: str) -> list[str]:
+    """英文按词、中文按二元词切分，避免单字造成大量误命中。"""
+    tokens = []
+    for part in re.findall(r"[a-zA-Z0-9_]+|[\u4e00-\u9fff]+", text.lower()):
+        if re.fullmatch(r"[a-zA-Z0-9_]+", part) or len(part) == 1:
+            tokens.append(part)
+        else:
+            tokens.extend(part[i:i + 2] for i in range(len(part) - 1))
+    return tokens
+
+
+def _rank_notes(query: str, limit: int = 3) -> list[tuple[float, dict[str, str]]]:
+    """标准 BM25 打分，只返回有命中的笔记。"""
+    documents = [(note, _tokenize(note["title"] + " " + note["text"])) for note in _NOTES]
+    query_terms = _tokenize(query)
+    avg_length = sum(len(tokens) for _, tokens in documents) / len(documents)
+    doc_freq: Counter[str] = Counter()
+    for _, tokens in documents:
+        doc_freq.update(set(tokens))
+
+    scored = []
+    total = len(documents)
+    for note, tokens in documents:
+        term_counts = Counter(tokens)
+        score = 0.0
+        for term in query_terms:
+            frequency = term_counts.get(term, 0)
+            if not frequency:
+                continue
+            idf = math.log(1 + (total - doc_freq[term] + 0.5) / (doc_freq[term] + 0.5))
+            denominator = frequency + 1.5 * (0.25 + 0.75 * len(tokens) / avg_length)
+            score += idf * frequency * 2.5 / denominator
+        if score > 0:
+            scored.append((score, note))
+    return sorted(scored, key=lambda item: item[0], reverse=True)[:limit]
+
 
 @tool
 def get_weather(city: str) -> str:
@@ -65,12 +113,13 @@ def get_weather(city: str) -> str:
 @tool
 def search_notes(query: str) -> str:
     """在个人笔记库中检索与关键词相关的片段。"""
-    return (
-        f"[命中 3 条] query={query}；"
-        "1) 部署流程：先跑 migrate 再滚动重启；"
-        "2) 部署失败回滚：保留上一版本镜像 tag；"
-        "3) 遗留问题：预发环境缺少监控告警。"
-    )
+    hits = _rank_notes(query)
+    if not hits:
+        return "未检索到相关笔记，请换关键词重试，或说明缺少相关信息。"
+    lines = [f"query={query}，命中 {len(hits)} 条（按 BM25 相关度排序）："]
+    for index, (score, note) in enumerate(hits, 1):
+        lines.append(f"{index}. {note['title']}（相关度 {score:.2f}）\n{note['text']}")
+    return "\n".join(lines)
 
 
 @tool
