@@ -1,0 +1,94 @@
+<view class="page">
+  <view class="page-head">
+    <view class="page-title">健康档案</view>
+    <view class="page-desc">档案越完整，指标区间与行动建议越贴合你</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">性别</view>
+      <picker mode="selector" range="{{sexLabels}}" value="{{sexIndex}}" bindchange="onSexChange">
+        <view class="picker-box">{{sexLabels[sexIndex]}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <view class="col field">
+        <view class="field-label">年龄</view>
+        <input class="input" type="number" value="{{age}}" bindinput="onAgeInput" placeholder="岁" />
+      </view>
+      <view class="col field">
+        <view class="field-label">身高</view>
+        <input class="input" type="digit" value="{{height}}" bindinput="onHeightInput" placeholder="cm" />
+      </view>
+      <view class="col field">
+        <view class="field-label">体重</view>
+        <input class="input" type="digit" value="{{weight}}" bindinput="onWeightInput" placeholder="kg" />
+      </view>
+    </view>
+    <view class="bmi-box">{{bmiText}}</view>
+    <view class="field" wx:if="{{showPregnancy}}" style="margin-top:24rpx;margin-bottom:0">
+      <view class="switch-row">
+        <view>
+          <view class="field-label" style="margin-bottom:0">目前处于孕期</view>
+          <view class="field-hint">孕期指标与建议以产科医生为准</view>
+        </view>
+        <switch checked="{{isPregnant}}" color="#0f766e" bindchange="onPregnantChange" />
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="field-label">慢病情况 <text class="field-hint">可多选</text></view>
+      <checkbox-group bindchange="onChronicChange">
+        <view class="chip-group">
+          <label class="chip-check {{item.checked ? 'chip-check-on' : ''}}" wx:for="{{chronicOptions}}" wx:key="name">
+            <checkbox value="{{item.name}}" checked="{{item.checked}}" />
+            <text>{{item.name}}</text>
+          </label>
+        </view>
+      </checkbox-group>
+    </view>
+    <view class="field">
+      <view class="field-label">当前症状 <text class="field-hint">如出现急症请立即就医</text></view>
+      <checkbox-group bindchange="onSymptomsChange">
+        <view class="chip-group">
+          <label class="chip-check chip-check-symptom {{item.checked ? 'chip-check-on' : ''}}" wx:for="{{symptomsOptions}}" wx:key="name">
+            <checkbox value="{{item.name}}" checked="{{item.checked}}" />
+            <text>{{item.name}}</text>
+          </label>
+        </view>
+      </checkbox-group>
+      <view class="field-hint" style="margin-top:8rpx">勾选胸痛、呼吸困难等急症症状时，报告会优先给出立即就医提示。</view>
+    </view>
+    <view class="field">
+      <view class="field-label">运动频率</view>
+      <picker mode="selector" range="{{exerciseOptions}}" value="{{exerciseIndex}}" bindchange="onExerciseChange">
+        <view class="picker-box">{{exerciseOptions[exerciseIndex]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="field-label">在用药物 <text class="field-hint">选填，用顿号或逗号分隔</text></view>
+      <input class="input" value="{{meds}}" bindinput="onMedsInput" placeholder="如：降压药、二甲双胍" />
+    </view>
+    <view class="field" style="margin-bottom:0">
+      <view class="field-label">健康目标 <text class="field-hint">选填</text></view>
+      <input class="input" value="{{goal}}" maxlength="120" bindinput="onGoalInput" placeholder="如：改善血脂、减重 3 kg" />
+    </view>
+  </view>
+
+  <button class="btn btn-primary btn-block" disabled="{{saving}}" bindtap="saveProfile">保存健康档案</button>
+
+  <view class="card danger-card">
+    <view class="danger-title">数据与隐私</view>
+    <view class="danger-desc">当前演示环境数据保存在服务端本地 SQLite；生产环境需加密存储、访问审计与留存期限策略。</view>
+    <button class="btn btn-ghost-danger btn-sm" bindtap="deleteAll">删除我的全部数据</button>
+  </view>
+
+  <view wx:if="{{saving}}" class="busy-mask">
+    <view class="busy-box">
+      <view class="spinner"></view>
+      <text class="busy-text">正在保存…</text>
+    </view>
+  </view>
+</view>

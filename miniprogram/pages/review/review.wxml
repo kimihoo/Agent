@@ -1,0 +1,54 @@
+<view class="page has-bottom">
+  <view class="head-card">
+    <view class="head-title">{{examType}}</view>
+    <view class="head-sub">报告日期 {{reportDate}} · 共 {{indicators.length}} 项</view>
+  </view>
+
+  <view class="notice notice-info">
+    <text>请核对指标名称、数值与单位；AI 解读将基于你确认后的数据生成。可直接修改看不清或错误的数值。</text>
+  </view>
+  <view wx:if="{{demoNote}}" class="notice {{demoWarn ? 'notice-warn' : 'notice-info'}}">
+    <text>{{extractionNote}}</text>
+  </view>
+
+  <view class="ind-list">
+    <view class="card ind-row {{item.rowClass}}" wx:for="{{indicators}}" wx:key="id">
+      <view class="ind-head">
+        <view class="ind-name-box">
+          <view class="ind-name">{{item.name}}</view>
+          <view class="ind-raw" wx:if="{{item.rawName}}">报告原名：{{item.rawName}}</view>
+        </view>
+        <text class="flag-chip {{item.flagClass}}">{{item.flagLabel}}</text>
+      </view>
+      <view class="ind-inputs">
+        <input
+          class="ind-input {{item.isNumeric ? '' : 'ind-input-wide'}}"
+          type="{{item.isNumeric ? 'digit' : 'text'}}"
+          value="{{item.inputValue}}"
+          data-index="{{index}}"
+          bindinput="onIndicatorInput"
+        />
+        <text class="ind-unit" wx:if="{{item.unit}}">{{item.unit}}</text>
+        <text class="ind-ref" wx:if="{{item.refText}}">参考 {{item.refText}}</text>
+        <text class="low-conf" wx:if="{{item.lowConf}}">建议核对</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!indicators.length && !loading}}" class="empty">
+    <text class="empty-title">报告没有可核对的指标</text>
+    <text class="empty-desc">请返回首页重新上传或使用示例报告。</text>
+  </view>
+</view>
+
+<view class="bottom-bar">
+  <button class="btn btn-primary btn-block" bindtap="confirmAnalyze" disabled="{{busy}}">确认无误，生成解读</button>
+  <view class="bottom-hint">生成内容仅作健康管理参考，不构成诊断或用药建议</view>
+</view>
+
+<view wx:if="{{busy}}" class="busy-mask">
+  <view class="busy-box">
+    <view class="spinner"></view>
+    <text class="busy-text">{{busyText}}</text>
+  </view>
+</view>

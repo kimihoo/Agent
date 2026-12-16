@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="page-head">
+    <view class="page-title">复查提醒</view>
+    <view class="page-desc">共 {{reminders.length}} 条 · 按报告建议时间自动生成</view>
+  </view>
+
+  <block wx:if="{{reminders.length}}">
+    <view class="card reminder-card {{item.statusClass}}" wx:for="{{reminders}}" wx:key="id">
+      <view class="row-between">
+        <view class="reminder-title">{{item.title}}</view>
+        <text class="status-chip {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+      <view class="reminder-meta">{{item.metaText}}</view>
+      <view class="reminder-window">{{item.window_text}}</view>
+      <view class="reminder-source">{{item.exam_type}}<text wx:if="{{item.report_date}}"> · {{item.report_date}}</text></view>
+      <view class="reminder-actions">
+        <button wx:if="{{item.status === 'pending'}}" class="btn btn-primary btn-sm" data-id="{{item.id}}" bindtap="markDone">标记已完成</button>
+        <button class="btn btn-sm" data-report="{{item.report_id}}" bindtap="openReport">查看对应报告</button>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="card empty">
+    <text class="empty-title">还没有复查提醒</text>
+    <text class="empty-desc">上传体检报告并生成解读后，这里会自动出现需要复查的项目和时间。</text>
+    <button class="btn btn-primary btn-sm" bindtap="goHome">去上传报告</button>
+  </view>
+
+  <view class="footer-note">接入微信订阅消息后，可在到期前主动提醒（骨架未接）</view>
+</view>

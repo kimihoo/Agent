@@ -1,0 +1,157 @@
+<view class="page">
+  <block wx:if="{{!consented}}">
+    <view class="brand-row">
+      <view class="brand">
+        <view class="brand-logo">懂</view>
+        <view>
+          <view class="brand-name">懂检</view>
+          <view class="brand-sub">体检报告解读助手</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="hero">
+      <view class="hero-kicker">健康管理 · 非诊断</view>
+      <view class="hero-title">先看懂体检报告，</view>
+      <view class="hero-title">再决定下一步</view>
+      <view class="hero-desc">把指标箭头和医学术语，翻译成你能执行的结论、行动清单与复查提醒。</view>
+    </view>
+
+    <view class="card">
+      <view class="consent-title">知情同意与隐私说明</view>
+      <view class="fact">
+        <text class="fact-ic">盾</text>
+        <view class="fact-body">
+          <view class="fact-title">服务定位</view>
+          <view class="fact-desc">仅提供健康科普与健康管理参考，不提供疾病诊断、处方、用药或在线问诊，不能替代医生面诊。</view>
+        </view>
+      </view>
+      <view class="fact">
+        <text class="fact-ic">锁</text>
+        <view class="fact-body">
+          <view class="fact-title">敏感健康信息</view>
+          <view class="fact-desc">体检报告与健康档案属于敏感个人信息，仅用于生成解读与复查提醒；演示数据保存在本地 SQLite，可随时一键删除。</view>
+        </view>
+      </view>
+      <view class="fact">
+        <text class="fact-ic">AI</text>
+        <view class="fact-body">
+          <view class="fact-title">AI 辅助生成</view>
+          <view class="fact-desc">解读由规则引擎与 AI 辅助生成，可能存在误差，请结合医生面诊判断。急症请立即拨打 120。</view>
+        </view>
+      </view>
+
+      <checkbox-group bindchange="onConsentChange">
+        <label class="check-row">
+          <checkbox value="service" checked="{{agreeService}}" />
+          <view>我已阅读并同意《用户协议》与《隐私政策》要点（进入后可在「我的」中查看说明）</view>
+        </label>
+        <label class="check-row">
+          <checkbox value="sensitive" checked="{{agreeSensitive}}" />
+          <view><text style="font-weight:600">单独同意：</text>我同意平台为生成报告解读，处理我上传的体检报告与健康档案等敏感个人信息。</view>
+        </label>
+      </checkbox-group>
+
+      <button class="btn btn-primary btn-block" disabled="{{!canConsent}}" bindtap="acceptConsent">同意并开始</button>
+      <view class="footer-note">MVP 演示环境 · 不构成医疗建议</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="brand-row">
+      <view class="brand">
+        <view class="brand-logo">懂</view>
+        <view>
+          <view class="brand-name">懂检</view>
+          <view class="brand-sub">体检报告解读助手</view>
+        </view>
+      </view>
+      <view class="pill">演示模式</view>
+    </view>
+
+    <view class="hero">
+      <view class="hero-kicker">健康管理 · 非诊断</view>
+      <view class="hero-title">看懂体检报告，</view>
+      <view class="hero-title">知道下一步做什么</view>
+      <view class="hero-desc">把指标箭头翻译成人话，给出优先级、90 天行动清单和复查提醒。</view>
+    </view>
+
+    <view class="card">
+      <view class="row-between">
+        <view class="section-title" style="font-size:30rpx">健康档案</view>
+        <text class="text-btn" bindtap="goProfile">{{profile ? '编辑' : '完善'}}</text>
+      </view>
+      <block wx:if="{{profile}}">
+        <view class="profile-line">{{profileLine}}</view>
+        <view class="profile-sub">{{profileSub}}</view>
+        <view class="profile-tags">
+          <text class="tag">BMI {{bmiText}}</text>
+          <text class="tag tag-alert" wx:if="{{overdueCount > 0}}">{{overdueCount}} 条提醒已到期</text>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="muted" style="font-size:24rpx;margin-top:12rpx">先补全性别、年龄、身高体重，指标区间与行动建议会更准确。</view>
+        <button class="btn btn-primary btn-sm" style="margin-top:20rpx" bindtap="goProfile">完善档案</button>
+      </block>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">上传体检报告</text>
+      <text class="section-note">拍照 / 相册</text>
+    </view>
+    <view class="card">
+      <view class="upload-zone" bindtap="chooseReport">
+        <view class="upload-icon">＋</view>
+        <view class="upload-title">选择或拍摄体检报告</view>
+        <view class="upload-desc">演示模式：图片会用内置示例替代 OCR；PDF/TXT/JSON 解析请使用 Web 预览</view>
+      </view>
+      <view class="muted upload-note">健康信息属于敏感个人信息，仅用于本次解读，可随时删除</view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">没有报告？先用示例体验</text>
+      <text class="section-note">4 个典型场景</text>
+    </view>
+    <view class="sample-list">
+      <view class="card sample-card" wx:for="{{samples}}" wx:key="id" data-id="{{item.id}}" bindtap="useSample">
+        <view class="sample-index">{{item.indexLabel}}</view>
+        <view class="sample-body">
+          <view class="sample-title">{{item.title}}</view>
+          <view class="sample-sub">{{item.subtitle}}</view>
+          <view class="sample-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+        <view class="sample-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">我的报告</text>
+      <text class="section-note" wx:if="{{pendingCount > 0}}" bindtap="goReminders">复查提醒 {{pendingCount}} ›</text>
+    </view>
+    <block wx:if="{{reports.length}}">
+      <view class="card report-card" wx:for="{{reports}}" wx:key="id" data-id="{{item.id}}" bindtap="openReport">
+        <view class="row-between">
+          <view class="report-title">{{item.exam_type}}</view>
+          <text class="risk-tag {{item.badgeClass}}">{{item.badgeText}}</text>
+        </view>
+        <view class="report-meta">{{item.report_date}} · {{item.countText}}</view>
+        <view class="report-excerpt" wx:if="{{item.summary_excerpt}}">{{item.summary_excerpt}}</view>
+      </view>
+    </block>
+    <view wx:else class="card empty">
+      <text class="empty-title">还没有报告</text>
+      <text class="empty-desc">上传报告或点击上面的示例，走一遍完整流程。</text>
+    </view>
+
+    <view class="footer-note">演示环境 · 数据仅保存在服务端本地 SQLite · 不构成医疗建议</view>
+  </block>
+
+  <view wx:if="{{busy}}" class="busy-mask">
+    <view class="busy-box">
+      <view class="spinner"></view>
+      <text class="busy-text">{{busyText}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,98 @@
+.page-head {
+  padding: 8rpx 4rpx 24rpx;
+}
+
+.page-title {
+  font-size: 42rpx;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+}
+
+.page-desc {
+  font-size: 24rpx;
+  color: #748783;
+}
+
+.row-between {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.reminder-card {
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.reminder-card.overdue {
+  border-color: #fecdca;
+  background: #fffafa;
+}
+
+.reminder-card.done {
+  background: #f2f6f5;
+  box-shadow: none;
+}
+
+.reminder-title {
+  font-size: 29rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.status-chip {
+  display: inline-block;
+  padding: 5rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 21rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-chip.pending {
+  color: #b54708;
+  background: #fffaeb;
+  border: 1rpx solid #fedf89;
+}
+
+.status-chip.overdue {
+  color: #b42318;
+  background: #fef3f2;
+  border: 1rpx solid #fecdca;
+}
+
+.status-chip.done {
+  color: #067647;
+  background: #ecfdf3;
+  border: 1rpx solid #abefc6;
+}
+
+.reminder-meta {
+  font-size: 23rpx;
+  color: #748783;
+  margin-top: 10rpx;
+}
+
+.reminder-window {
+  font-size: 25rpx;
+  color: #36534d;
+  line-height: 1.55;
+  margin-top: 10rpx;
+}
+
+.reminder-source {
+  font-size: 22rpx;
+  color: #748783;
+  margin-top: 10rpx;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #e0ebe8;
+}
+
+.reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 18rpx;
+}

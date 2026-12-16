@@ -1,0 +1,101 @@
+.head-card {
+  padding: 8rpx 4rpx 20rpx;
+}
+
+.head-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.head-sub {
+  font-size: 24rpx;
+  color: #748783;
+  margin-top: 6rpx;
+}
+
+.ind-row {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border-left: 8rpx solid #e0ebe8;
+}
+
+.row-warn {
+  border-left-color: #f79009;
+}
+
+.row-blue {
+  border-left-color: #2e90fa;
+}
+
+.row-note {
+  border-left-color: #0f766e;
+}
+
+.ind-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.ind-name-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.ind-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ind-raw {
+  font-size: 22rpx;
+  color: #748783;
+  margin-top: 2rpx;
+}
+
+.ind-inputs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.ind-input {
+  width: 220rpx;
+  height: 70rpx;
+  border: 1rpx solid #cbdbd7;
+  border-radius: 18rpx;
+  padding: 0 18rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.ind-input-wide {
+  width: 100%;
+  font-weight: 400;
+}
+
+.ind-unit {
+  font-size: 24rpx;
+  color: #748783;
+}
+
+.ind-ref {
+  font-size: 23rpx;
+  color: #748783;
+}
+
+.low-conf {
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #b54708;
+  background: #fffaeb;
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+}

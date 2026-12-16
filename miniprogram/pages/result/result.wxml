@@ -1,0 +1,186 @@
+<view wx:if="{{loading}}" class="busy-mask">
+  <view class="busy-box">
+    <view class="spinner"></view>
+    <text class="busy-text">加载解读中…</text>
+  </view>
+</view>
+
+<view wx:else class="page">
+  <view class="risk-hero {{riskClass}}">
+    <view wx:if="{{emergency}}" class="emergency">
+      <view class="emergency-title">紧急提示</view>
+      <view class="emergency-text">{{emergencyMessage}}</view>
+    </view>
+    <view class="row-between">
+      <text class="risk-tag {{riskClass}}">{{riskLabel}}</text>
+      <text class="risk-date">{{reportDate}}</text>
+    </view>
+    <view class="report-name">{{examType}}</view>
+    <view class="risk-line">{{riskHeadline}}</view>
+    <view class="stats">
+      <view class="stat">
+        <view class="stat-num">{{indicatorCount}}</view>
+        <view class="stat-label">梳理指标</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{counts.total}}</view>
+        <view class="stat-label">需关注项</view>
+      </view>
+      <view class="stat">
+        <view class="stat-num">{{counts.high}}</view>
+        <view class="stat-label">建议尽快就医</view>
+      </view>
+    </view>
+    <view wx:if="{{previousDate}}" class="compare">已对比 {{previousDate}} 的报告</view>
+  </view>
+
+  <view wx:for="{{specialNotes}}" wx:key="*this" class="notice notice-warn">
+    <text>{{item}}</text>
+  </view>
+
+  <view class="card">
+    <view class="row-between" style="margin-bottom:16rpx">
+      <view class="card-title">先看结论</view>
+      <text class="ai-chip">AI 辅助 · 仅供参考</text>
+    </view>
+    <view class="summary">{{summary}}</view>
+    <view class="meta-line">生成方式：{{generationText}} · {{aiLabel}}</view>
+    <view class="divider"></view>
+    <view class="sources-title">参考来源</view>
+    <view class="source-item" wx:for="{{sources}}" wx:key="*this">· {{item}}</view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">异常项解读</text>
+    <text class="section-note">{{findingCount}} 项提示</text>
+  </view>
+  <block wx:if="{{primaryFindings.length}}">
+    <view class="card finding-card {{item.riskClass}}" wx:for="{{primaryFindings}}" wx:key="key">
+      <view class="finding-head">
+        <text class="risk-tag {{item.riskClass}}">{{item.risk_label}}</text>
+        <view class="finding-value-box">
+          <view class="finding-value">{{item.value_display}}</view>
+          <view class="finding-ref" wx:if="{{item.ref_text}}">参考 {{item.ref_text}}</view>
+        </view>
+      </view>
+      <view class="finding-title">{{item.title}}</view>
+      <view class="finding-meta">
+        <text wx:if="{{item.trendText}}" class="trend-chip">{{item.trendText}}</text>
+        <text wx:if="{{item.department}}" class="dept">{{item.department}}</text>
+      </view>
+      <view class="finding-exp">{{item.explanation}}</view>
+      <view class="advice">
+        <text class="advice-label">建议</text>
+        <text class="advice-text">{{item.next_action}}</text>
+      </view>
+      <view wx:if="{{item.recheck}}" class="recheck">复查建议：{{item.recheck}}</view>
+    </view>
+  </block>
+  <view wx:else class="card simple-card">本次未见需要优先处理的异常，请继续保持好习惯并按年度体检复查。</view>
+
+  <view wx:if="{{lowFindings.length}}" class="card">
+    <view class="row-between" bindtap="toggleLow">
+      <text class="low-title">低关注 / 随访提示（{{lowFindings.length}} 项）</text>
+      <text class="text-btn">{{lowOpen ? '收起' : '展开'}}</text>
+    </view>
+    <block wx:if="{{lowOpen}}">
+      <view class="low-item" wx:for="{{lowFindings}}" wx:key="key">
+        <view class="low-title-row">{{item.title}} · {{item.value_display}}</view>
+        <view class="low-exp">{{item.explanation}}</view>
+        <view class="low-advice">建议：{{item.next_action}}</view>
+      </view>
+    </block>
+  </view>
+
+  <block wx:if="{{trends.length}}">
+    <view class="section-head">
+      <text class="section-title">指标趋势</text>
+      <text class="section-note">跨报告对比</text>
+    </view>
+    <view class="card">
+      <view class="trend-item" wx:for="{{trends}}" wx:key="code">
+        <view class="row-between">
+          <text class="trend-name">{{item.name}}</text>
+          <text class="trend-latest">{{item.latest}} {{item.unit}}</text>
+        </view>
+        <view class="trend-delta">{{item.deltaText}}</view>
+        <view class="trend-points">{{item.pointsText}}</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="section-head">
+    <text class="section-title">90 天行动清单</text>
+    <text class="section-note">先抓重点，不贪多</text>
+  </view>
+  <view class="card focus-card" wx:for="{{planFocus}}" wx:key="title">
+    <view class="focus-head">
+      <text class="focus-num">{{index + 1}}</text>
+      <text class="focus-title">{{item.title}}</text>
+    </view>
+    <view class="focus-reason">{{item.reason}}</view>
+    <view class="focus-action" wx:for="{{item.actions}}" wx:for-item="act" wx:key="*this">· {{act}}</view>
+    <view class="focus-target">目标：{{item.target}}</view>
+  </view>
+  <view class="card">
+    <view class="habit-title">怎么吃</view>
+    <view class="habit-item" wx:for="{{planDiet}}" wx:key="*this">· {{item}}</view>
+    <view class="habit-title" style="margin-top:26rpx">怎么动</view>
+    <view class="habit-item" wx:for="{{planExercise}}" wx:key="*this">· {{item}}</view>
+    <view class="habit-title" style="margin-top:26rpx">怎么监测</view>
+    <view class="habit-item" wx:for="{{planMonitoring}}" wx:key="*this">· {{item}}</view>
+  </view>
+  <view wx:if="{{followups.length}}" class="card">
+    <view class="card-title" style="margin-bottom:10rpx">复查时间表</view>
+    <view class="timeline-item" wx:for="{{followups}}" wx:key="title">
+      <view class="row-between">
+        <text class="timeline-title">{{item.title}}</text>
+        <text class="timeline-date {{item.overdue ? 'overdue' : ''}}">{{item.overdue ? '已到期 · ' : ''}}{{item.dueDate}}</text>
+      </view>
+      <view class="timeline-meta">{{item.window}} · {{item.department}}</view>
+    </view>
+    <button class="btn btn-sm" style="margin-top:16rpx" bindtap="goReminders">查看复查提醒</button>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">就诊摘要</text>
+    <text class="section-note">复诊时给医生看</text>
+  </view>
+  <view class="card">
+    <view class="doctor-text">{{doctorText}}</view>
+    <button class="btn btn-sm" style="margin-top:18rpx" bindtap="copyDoctor">复制摘要</button>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">围绕报告问一句</text>
+    <text class="section-note">仅基于报告回答</text>
+  </view>
+  <view class="card">
+    <view class="qa-chips">
+      <text class="chip" wx:for="{{quickQuestions}}" wx:key="*this" data-question="{{item}}" bindtap="onQuickQuestion">{{item}}</text>
+    </view>
+    <view class="qa-thread">
+      <block wx:for="{{qaMessages}}" wx:key="key">
+        <view wx:if="{{item.role === 'user'}}" class="qa-user">{{item.text}}</view>
+        <view wx:else class="qa-ai {{item.bubbleClass}}">
+          <view wx:if="{{item.tag}}" class="qa-tag">{{item.tag}}</view>
+          <view class="qa-text">{{item.text}}</view>
+        </view>
+      </block>
+      <view wx:if="{{asking}}" class="qa-ai qa-loading">正在查看报告…</view>
+    </view>
+    <view class="qa-form">
+      <input class="qa-input" value="{{question}}" bindinput="onQuestionInput" confirm-type="send" bindconfirm="sendFromInput" placeholder="例如：尿酸高要注意什么？" />
+      <button class="btn btn-primary btn-sm qa-send" bindtap="sendFromInput" disabled="{{asking}}">发送</button>
+    </view>
+    <view class="qa-footnote">不能替代医生诊断；涉及用药、停药等问题会拒绝回答并建议面诊；急症请立即就医或拨打 120。</view>
+  </view>
+
+  <view class="disclaimer-card">
+    <view class="disclaimer">{{disclaimer}}</view>
+    <view class="meta-line" style="margin-top:10rpx">{{aiLabel}} · 数据仅用于本次健康管理，可随时删除</view>
+    <button class="btn btn-ghost-danger btn-sm" style="margin-top:18rpx" bindtap="deleteReport">删除这份报告</button>
+  </view>
+
+  <button class="btn btn-block" bindtap="goHome">返回首页</button>
+</view>
