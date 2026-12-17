@@ -1,0 +1,8 @@
+# 核心依赖：本地 Embedding 调用、向量计算、进度显示
+ollama>=0.6.0
+numpy>=1.26.0
+tqdm>=4.66.0
+
+# 预留依赖：后续支持 PDF 文档解析与 Qdrant 向量数据库接入
+PyMuPDF>=1.24.0
+qdrant-client>=1.12.0
